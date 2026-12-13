@@ -500,47 +500,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .leaflet-container.historic-subcountries-visible .historic-country-label.is-sm { display: block; }
 .historic-country-label::before { display: none; }
 
-/* Engraved Expedition Compass Rose Cartouche */
-.atlas-cartouche {
-  position: absolute;
-  z-index: 490;
-  right: 18px;
-  bottom: 108px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 11px;
-  background: rgba(8, 20, 13, 0.88);
-  border: 1px solid rgba(217, 164, 74, 0.42);
-  border-radius: 4px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  pointer-events: none;
-}
-.compass-rose {
-  width: 36px;
-  height: 36px;
-  color: #d9a44a;
-  flex-shrink: 0;
-}
-.cartouche-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.cartouche-text span {
-  font-size: 6.5px;
-  letter-spacing: 0.18em;
-  color: #93b39a;
-  font-weight: 700;
-}
-.cartouche-text strong {
-  font-family: Cinzel, serif;
-  font-size: 9.5px;
-  letter-spacing: 0.09em;
-  color: #f4cf7e;
-}
-
 /* 1914 Historical Borders & Vintage Labels */
 .historic-polity-label {
   display: none;
@@ -1065,9 +1024,34 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .card-nav span { color: var(--muted); font-size: 8px; }
 
 /* ==================== LEGEND & PLAYBACK DOCK ==================== */
+.legend-toggle {
+  position: absolute;
+  z-index: 560;
+  left: 18px;
+  bottom: 104px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 10px;
+  color: #d5dfd4;
+  background: rgba(8, 17, 12, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(9px);
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.legend-toggle:hover, .map-legend-close:hover { color: var(--gold-bright); border-color: var(--gold); }
+.legend-toggle svg { width: 15px; height: 15px; color: var(--gold-bright); }
+.legend-toggle[hidden], .map-legend[hidden] { display: none; }
 .map-legend {
   position: absolute;
-  z-index: 500;
+  z-index: 560;
   left: 18px;
   bottom: 104px;
   display: flex;
@@ -1084,8 +1068,37 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   backdrop-filter: blur(9px);
+  padding-right: 34px;
 }
 .map-legend div { display: flex; align-items: center; gap: 5px; }
+.map-legend-close {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #bdcbbd;
+  background: rgba(8, 17, 12, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.legend-route-line {
+  width: 18px;
+  height: 0;
+  display: inline-block;
+  border-top: 2px solid #3e4b38;
+}
+.legend-route-line.corridor { border-top: 5px solid rgba(27, 120, 85, 0.62); }
+.legend-route-line.travelled { border-top: 3px dotted #c83b2b; }
+.legend-route-line.upcoming { border-top: 2px dotted #5b4426; }
+.legend-route-line.branch-fiala { border-top: 2px dotted #4db6ac; }
+.legend-route-line.branch-miller { border-top: 2px dotted #a78bfa; }
 .legend-dot { width: 7px; height: 7px; display: inline-block; transform: rotate(45deg); border: 1px solid currentColor; }
 .legend-dot.pretrip { color: #a78bfa; background: #a78bfa; }
 .legend-dot.political { color: #6c9be0; background: #6c9be0; }
@@ -1339,8 +1352,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .atlas-cartouche { bottom: 98px; right: 12px; padding: 5px 8px; }
-  .compass-rose { width: 28px; height: 28px; }
   :root { --sidebar-width: min(340px, 86vw); }
   .topbar-main { grid-template-columns: minmax(145px, auto) minmax(150px, 1fr) auto; gap: 10px; padding: 0 14px 0 16px; }
   .brand-block h1 { font-size: 17px; }
@@ -1357,12 +1368,12 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .map-stage { grid-column: 1; }
   .playback { left: 12px; right: 12px; bottom: 12px; grid-template-columns: 42px minmax(0, 1fr) auto auto; }
   .map-legend { left: 12px; bottom: 98px; max-width: min(460px, calc(100% - 24px)); gap: 8px 11px; font-size: 8px; }
+  .legend-toggle { left: 12px; bottom: 98px; }
   .region-panel { top: 58px; right: 58px; width: min(310px, calc(100% - 74px)); max-height: calc(100% - 150px); }
   .expedition-telemetry { left: 50%; top: 10px; padding: 5px 10px; }
 }
 
 @media (max-width: 650px) {
-  .atlas-cartouche { display: none; }
   :root { --sidebar-width: min(340px, 88vw); }
   .app-shell { grid-template-rows: calc(124px + env(safe-area-inset-top)) minmax(0, 1fr); }
   .topbar { width: 100%; overflow: hidden; }
@@ -1431,6 +1442,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     scrollbar-width: none;
   }
   .map-legend::-webkit-scrollbar { display: none; }
+  .legend-toggle { left: 8px; bottom: calc(68px + env(safe-area-inset-bottom)); }
   .leaflet-container.route-playing .leaflet-tooltip.landmark-map-label { display: none; }
   .leaflet-control-attribution { margin: 0 8px calc(112px + env(safe-area-inset-bottom)) 0 !important; }
 
@@ -1480,6 +1492,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .event-card { max-height: calc(100% - 145px); }
   .playback { bottom: 8px; min-height: 62px; padding-top: 6px; padding-bottom: 6px; }
   .map-legend { bottom: 82px; }
+  .legend-toggle { bottom: 82px; }
   .region-panel { max-height: calc(100% - 115px); }
 }
 
@@ -1487,5 +1500,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .app-shell { grid-template-rows: calc(108px + env(safe-area-inset-top)) minmax(0, 1fr); }
   .topbar-main { height: calc(72px + env(safe-area-inset-top)); grid-template-rows: 36px 32px; }
   .event-card { top: 48px; max-height: calc(100% - 150px); }
-  .map-legend { bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .map-legend { bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .legend-toggle { bottom: calc(70px + env(safe-area-inset-bottom)); }
 }

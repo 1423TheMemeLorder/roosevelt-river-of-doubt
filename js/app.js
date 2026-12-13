@@ -193,6 +193,13 @@
 
   const routeCoords = flattenRoute(routeSegments);
   const routeGeometry = { smoothFactor: 0, lineCap: "round", lineJoin: "round", interactive: false };
+  const routeBase = L.polyline(routeCoords, {
+    ...routeGeometry,
+    color: "#3e4b38",
+    opacity: 0.62,
+    weight: 2.4,
+    className: "route-base"
+  }).addTo(map);
   const routeFuture = L.polyline(routeFrom(0), {
     ...routeGeometry,
     color: "#5b4426",
@@ -315,6 +322,9 @@
     filters: document.querySelector("#typeFilters"),
     workspace: document.querySelector("#workspace"),
     sidebarToggle: document.querySelector("#sidebarToggle"),
+    legendToggle: document.querySelector("#legendToggle"),
+    mapLegend: document.querySelector("#mapLegend"),
+    legendClose: document.querySelector("#legendClose"),
     regionsButton: document.querySelector("#regionsButton"),
     regionPanel: document.querySelector("#regionPanel"),
     regionPanelClose: document.querySelector("#regionPanelClose"),
@@ -1302,6 +1312,15 @@
   });
 
   els.sidebarToggle.addEventListener("click", () => setSidebarCollapsed(!els.workspace.classList.contains("sidebar-collapsed")));
+  function setLegendVisible(visible) {
+    els.mapLegend.hidden = !visible;
+    els.legendToggle.hidden = visible;
+    els.legendToggle.setAttribute("aria-expanded", String(visible));
+    if (visible) els.legendClose.focus();
+    else els.legendToggle.focus();
+  }
+  els.legendToggle.addEventListener("click", () => setLegendVisible(true));
+  els.legendClose.addEventListener("click", () => setLegendVisible(false));
   els.regionsButton.addEventListener("click", () => showRegionPanel(els.regionPanel.hidden));
   els.regionPanelClose.addEventListener("click", () => showRegionPanel(false));
   els.regionsToggle.addEventListener("change", ev => setRegionsVisible(ev.target.checked));
