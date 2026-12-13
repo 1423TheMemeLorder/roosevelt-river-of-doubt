@@ -1,6 +1,6 @@
 # Roosevelt - The River of Doubt
 
-An interactive, source-aware 1914 historical expedition atlas tracing Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 journey across South America and down the uncharted *Rio da Dúvida* (River of Doubt), together with the pre-trip injuries and political schisms that propelled Roosevelt into the Amazon.
+An interactive, source-aware historical atlas tracing Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 journey across South America and down the Rio da Dúvida (River of Doubt). It distinguishes what contemporary maps showed from what was already known to local and Indigenous communities, and marks approximate event locations as estimates.
 
 ![Roosevelt - The River of Doubt 1914 historical expedition atlas showing the full 1902-1914 transatlantic and South American route](assets/map_preview.png)
 
@@ -28,10 +28,10 @@ Prefer to run the atlas on your own machine?
 | Previous / next episode | `Left` / `Right` or card buttons |
 | Focus expedition search (people, camps, diseases, places) | `/` or search bar |
 | Collapse / open expedition log sidebar | `B` or sidebar toggle tab |
-| Scrub chronologically across all 44 episodes | Bottom timeline slider |
+| Scrub chronologically across all 45 episodes | Bottom timeline slider |
 | Follow active marker smoothly | **Follow camera** button |
 | Inspect historical photos & waterfalls in high resolution | Click any event photo, person portrait, or waterfall/landmark popup thumbnail |
-| Jump straight to River of Doubt gorge (`Passo da Dúvida`) | **Rio Roosevelt** button |
+| Jump straight to River of Doubt gorge (`Passo da Linha`) | **Rio Roosevelt** button |
 
 ## Repository Layout
 
@@ -41,8 +41,8 @@ Prefer to run the atlas on your own machine?
 |-- css/styles.css        # Amazonian dark-emerald & antique gold atlas theme + responsive breakpoints
 |-- js/
 |   |-- app.js            # Leaflet 1914 map, route interpolation, search, profiles & photo lightbox
-|   |-- expeditionData.js # 44 chronological events, routes, 18 profiles, 20 landmarks & hydrology
-|   +-- world1914.js      # Simplified 1914 geopolitical border GeoJSON (145 polities)
+|   |-- expeditionData.js # 45 chronological events, routes, profiles, landmarks & hydrology
+|   +-- world1914.js      # Schematic political-outline overlay; not authoritative historic boundary geometry
 |-- assets/favicon.svg    # Expedition compass emblem
 |-- region-colors.json    # Default customizable ecological/region overlay palette
 |-- robots.txt            # Crawler indexing configuration
@@ -57,7 +57,16 @@ Prefer to run the atlas on your own machine?
 - [George K. Cherrie, *Dark Trails: Adventures of a Naturalist* (1930)](https://archive.org/details/darktrailsadvent00cher)
 - [Theodore Roosevelt Center - Digital Library](https://www.theodorerooseveltcenter.org/)
 - [Library of Congress - Theodore Roosevelt Papers](https://www.loc.gov/collections/theodore-roosevelt-papers/)
+- [Library of Congress guide to the Roosevelt-Rondon expedition](https://guides.loc.gov/brazil-us-relations/roosevelt-rondon-expedition)
 - [Esther de Viveiros, Rondon conta sua vida (recollections of Candido Rondon)](https://www.eceme.eb.mil.br/images/biblioteca/rondon_conta_sua_vida.pdf#page=390)
 - [Cândido Rondon, The Roosevelt-Rondon Scientific Expedition (1916 report, 1925 English edition)](https://digital.bbm.usp.br/bitstream/bbm/4503/25/016181_COMPLETO.pdf#page=168)
 - [Candice Millard, The River of Doubt (2005)](https://www.penguinrandomhouse.com/books/114422/the-river-of-doubt-by-candice-millard/9780767913737/)
 - [Encyclopaedia Britannica - Roosevelt-Rondon Scientific Expedition](https://www.britannica.com/event/Roosevelt-Rondon-Scientific-Expedition)
+- [Contemporary report of Roosevelt's New York return, May 19, 1914](https://www.loc.gov/resource/sn82014248/1914-05-20/ed-1/?sp=1&st=text)
+- [Scholarly study of Roosevelt's 1913 Patagonian itinerary](https://cdsa.aacademica.org/000-008/202.pdf#page=8)
+
+## Reading the map
+
+The main route is schematic. Pins use contemporary survey coordinates when the sources provide them; otherwise they mark an estimated location or river reach. Roosevelt and Rondon sometimes recorded different positions or details, which are called out in the event notes. The political overlay is simplified and should not be read as a precise reconstruction of 1914 boundaries.
+
+The expedition charted the river's outlet and connected course for outside geographers. Rondon had surveyed parts of the headwaters, and local residents, rubber workers, and Indigenous communities knew sections of the river and region before the expedition.

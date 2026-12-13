@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="An animated, 1914 historic-border expedition atlas of Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 Amazon journey, pre-trip political and medical wounds, South American diplomacy, camps, diseases, waterfalls, and the uncharted River of Doubt." />
+  <meta name="description" content="An interactive historical atlas of Theodore Roosevelt and Cândido Rondon's 1913-1914 South American expedition, with source notes and approximate locations along the Rio da Dúvida." />
   <meta name="keywords" content="Theodore Roosevelt, River of Doubt, Rio Roosevelt, Cândido Rondon, Amazon expedition, 1913 1914, Kermit Roosevelt, Through the Brazilian Wilderness, historical atlas, Mato Grosso, Telegraphic Commission" />
   <meta name="author" content="Roosevelt Amazon Expedition Atlas" />
   <meta name="robots" content="index, follow" />
@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Roosevelt - The River of Doubt" />
   <meta property="og:title" content="Roosevelt - The River of Doubt (1902-1914) - Animated Expedition Atlas" />
-  <meta property="og:description" content="Explore 44 chronological episodes from the 1912 Milwaukee assassination attempt to the 58-day descent of Brazil's uncharted River of Doubt, complete with 1914 borders, medical logs, portraits, and clickable historical photos." />
+  <meta property="og:description" content="Explore 45 chronological episodes from Theodore Roosevelt's pre-trip history through the Roosevelt-Rondon expedition, with source notes and approximate 1914 political outlines." />
   <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/River-doubt-team.jpg/500px-River-doubt-team.jpg" />
   <meta property="og:image:alt" content="Members of the 1913-1914 Roosevelt-Rondon Scientific Expedition including Theodore Roosevelt, Kermit Roosevelt, and Colonel Cândido Rondon" />
   <meta property="og:locale" content="en_US" />
@@ -30,7 +30,7 @@
     "name": "Roosevelt - The River of Doubt",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
-    "description": "Animated 1914 historic-border expedition atlas documenting Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 exploration of the River of Doubt (Rio Roosevelt), pre-trip medical/political precursors, Pantanal transit, and London Royal Geographical Society vindication.",
+    "description": "Interactive historical atlas documenting Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 expedition, including source notes and approximate event locations.",
     "inLanguage": "en",
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/River-doubt-team.jpg/500px-River-doubt-team.jpg",
     "about": {
@@ -78,7 +78,7 @@
         <div class="command-divider" aria-hidden="true"></div>
         <label class="layer-chip"><input type="checkbox" id="campsToggle" checked /><span>Camps &amp; rapids</span></label>
         <label class="layer-chip"><input type="checkbox" id="auxRouteToggle" checked /><span>Fiala &amp; Miller branches</span></label>
-        <label class="layer-chip"><input type="checkbox" id="historicBordersToggle" checked /><span>1914 Borders</span></label>
+        <label class="layer-chip"><input type="checkbox" id="historicBordersToggle" checked /><span>1914 outlines (approx.)</span></label>
         <button class="layer-chip command-button" id="regionsButton" aria-controls="regionPanel" aria-expanded="false"><span>Highlight zones</span></button>
       </div>
     </header>
@@ -120,7 +120,7 @@
           </div>
           <div class="telemetry-item">
             <span class="telemetry-label">CONDITION</span>
-            <strong class="telemetry-status" id="telemetryHealth">Injured Left Shin</strong>
+            <strong class="telemetry-status" id="telemetryHealth">Below-knee injury</strong>
           </div>
           <div class="telemetry-item telemetry-hide-sm">
             <span class="telemetry-label">TRANSPORT</span>
@@ -167,7 +167,7 @@
           <div><i class="legend-route-line corridor"></i>River of Doubt corridor</div>
           <div><i class="legend-route-line travelled"></i>Travelled</div>
           <div><i class="legend-route-line upcoming"></i>Upcoming</div>
-          <div><i class="legend-route-line branch-fiala"></i>Fiala / Laurindo split</div>
+          <div><i class="legend-route-line branch-fiala"></i>Fiala / Lauriodó branch</div>
           <div><i class="legend-route-line branch-miller"></i>Miller / Amílcar split</div>
           <div><i class="legend-dot pretrip"></i>Before trip</div>
           <div><i class="legend-dot political"></i>Political</div>
@@ -190,7 +190,7 @@
             <span class="photo-zoom-hint" aria-hidden="true">Enlarge</span>
             <figcaption id="cardPhotoCaption"></figcaption>
           </figure>
-          <p id="cardSummary">Press play to animate Roosevelt's journey from the 1912 election and Milwaukee bullet to the uncharted River of Doubt.</p>
+          <p id="cardSummary">Press play to follow Roosevelt and Rondon's expedition and review the historical sources and location notes.</p>
           <dl class="decision-grid" id="decisionGrid"></dl>
           <div class="confidence-note" id="confidenceNote"></div>
           <div class="card-nav">
@@ -240,21 +240,21 @@
     <form method="dialog"><button class="dialog-close" aria-label="Close">&times;</button></form>
     <div class="dialog-eyebrow">READING THE EVIDENCE</div>
     <h2>Sources, medical log &amp; cartographic confidence</h2>
-    <p>This atlas reconstructs the complete arc of Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 expedition - including the 1902 and 1912 political/medical precursors in the United States, the South American diplomatic tour, the Pantanal and telegraph plateau, the 58-day descent of the River of Doubt, and the 1914 geographical controversy in London.</p>
+    <p>This atlas follows Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 South American journey, from the political and medical events before the trip through the river descent and the later public presentations of the survey.</p>
     <div class="method-grid">
-      <div><b>Surveyed</b><p>Ports, capitals, and Rondon telegraph stations fixed by modern coordinates.</p></div>
-      <div><b>Astronomic</b><p>River rapids and camps plotted from Lt. João Lyra's 1914 sextant &amp; chronometer readings.</p></div>
-      <div><b>Approximate</b><p>Mid-gorge campsites and rapid runs interpolated along the Rio Roosevelt channel.</p></div>
+      <div><b>Documented</b><p>Some pins use city, station, or survey coordinates recorded in contemporary accounts.</p></div>
+      <div><b>Approximate</b><p>Many camps and rapids lack a comparable longitude or an exact fix. Their pins mark an estimated reach, not an exact campsite.</p></div>
+      <div><b>Political outlines</b><p>The 1914 overlay is simplified and schematic; it is not an authoritative reconstruction of historical borders.</p></div>
     </div>
     <h3>Medical &amp; political toll at a glance</h3>
     <ul>
-      <li><b>Pre-trip injuries:</b> 1902 Pittsfield left-shin abscess + 1912 Milwaukee .38 bullet carried inside TR's chest throughout the Amazon.</li>
-      <li><b>River illnesses:</b> Roosevelt bruised his leg during a canoe rescue; he later suffered a 105°F fever and the wound developed an abscess that Dr. Cajazeira drained. The expedition lost two men (Simplicio and Sgt. Paixão); Julio disappeared, and his fate is unknown.</li>
-      <li><b>Political impact:</b> Defending the Panama Canal and Monroe Doctrine in Buenos Aires; Rondon's non-violent SPI Indigenous policy; Royal Geographical Society vindication in June 1914.</li>
+      <li><b>Pre-trip injuries:</b> In 1902 Roosevelt bruised his leg below the knee; the injury later developed an abscess that was treated surgically. The sources do not establish that it caused his 1914 leg infection. A bullet from the 1912 Milwaukee shooting remained in his chest during the expedition.</li>
+      <li><b>River illnesses and losses:</b> Roosevelt bruised his leg on April 4, the day after Paixão was killed. His book describes a fever lasting about forty-eight hours; a later family account reports a temperature near 105°F. Rondon's report says another canoe was lost at Paixão Falls on April 6, leaving four. Simplicio and Paixão died; Julio disappeared, and his fate is unknown.</li>
+      <li><b>Public presentations:</b> Roosevelt presented the expedition's route and survey to the National Geographic Society and the Royal Geographical Society in 1914. These events are recorded as presentations, not as evidence of unanimous scientific vindication.</li>
     </ul>
     <h3>Primary and reference works</h3>
     <ol class="source-list" id="sourceList"></ol>
-    <p class="smallprint">Intermediate river and maritime waypoints reproduce documented steamer lanes, telegraph corridors, and the River of Doubt (Rio Roosevelt) gorge trajectory. Editable region polygons highlight ecological and geopolitical zones across the itinerary.</p>
+    <p class="smallprint">Route and hydrology lines are schematic. Event pins use recorded coordinates where available and estimated positions where they are not. The river's outlet and continuous course were not established on contemporary maps; this does not mean that the river or region was unknown to Indigenous communities or local residents. The political overlay and optional region polygons are illustrative, not surveyed boundaries.</p>
   </dialog>
 
   <dialog id="aboutDialog" class="info-dialog compact-dialog">

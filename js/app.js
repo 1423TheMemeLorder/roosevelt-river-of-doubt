@@ -1,6 +1,6 @@
 /*
   Roosevelt - The River of Doubt (1902-1914)
-  Animated, source-aware 1914 historical expedition atlas.
+  Animated, source-aware expedition atlas.
 */
 
 (() => {
@@ -72,14 +72,14 @@
   map.getPane("historicalRegions").style.zIndex = 260;
   L.control.zoom({ position: "topright" }).addTo(map);
 
-  // Label-free borderless relief tiles for true 1914 cartography (no 2026 cities or borders)
+  // Modern relief tiles without political labels; event and boundary overlays are separate.
   const historicRelief = L.tileLayer(
     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 13, attribution: "Relief &copy; Esri - 1914 Borders: historical-basemaps" }
+    { maxZoom: 13, attribution: "Relief tiles &copy; Esri" }
   );
   const historicTerrain = L.tileLayer(
     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 13, attribution: "Terrain &copy; Esri - 1914 Borders: historical-basemaps" }
+    { maxZoom: 13, attribution: "Terrain tiles &copy; Esri" }
   );
   const imagery = L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -95,8 +95,8 @@
 
   L.control.layers(
     {
-      "1914 Historic Relief": historicRelief,
-      "1914 Parchment Terrain": historicTerrain,
+      "Relief (labels hidden)": historicRelief,
+      "Parchment terrain (labels hidden)": historicTerrain,
       "Canopy Satellite": imagery,
       "Modern Reference": modernRef
     },
@@ -109,7 +109,7 @@
     map.getPane("tilePane").classList.toggle("is-historic-base", isHistoric);
   });
 
-  // 1914 Historical Borders & State Labels Layer (clean solid ink, no criss-crossing dashed clutter)
+  // Schematic political-outline overlay and historical labels; boundary geometry is approximate.
   const historicBordersGroup = L.layerGroup().addTo(map);
   if (window.WORLD_1914_GEOJSON) {
     L.geoJSON(window.WORLD_1914_GEOJSON, {
@@ -230,7 +230,7 @@
     }).bindTooltip(branch.label, { sticky: true }).addTo(auxBranchGroup);
   });
 
-  // Subtle emerald-amber highlight along the uncharted River of Doubt corridor
+  // Subtle emerald-amber highlight along the River of Doubt route
   const doubtStartIdx = EVENTS.findIndex(e => e.id === "passo-da-duvida-1914");
   const doubtEndIdx = EVENTS.findIndex(e => e.id === "aripuana-1914");
   const doubtCoords = flattenRoute(routeSegments.slice(doubtStartIdx, doubtEndIdx + 1));
