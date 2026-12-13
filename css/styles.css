@@ -663,11 +663,21 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   color: #07120c;
   z-index: 5;
 }
+.campaign-marker.is-active .marker-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%) scale(1.12);
+}
 .campaign-marker.is-active .marker-core::after {
   content: "";
   position: absolute;
-  width: 40px;
-  height: 40px;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
   border: 1.5px solid var(--marker-color);
   border-radius: 50%;
   animation: pulse-ring 1.5s infinite;
@@ -778,8 +788,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .foundation-label strong { font: 600 11px/1.2 Cinzel, serif; color: #f6e7c1; }
 
 @keyframes pulse-ring {
-  0% { transform: scale(0.6); opacity: 1; }
-  100% { transform: scale(1.75); opacity: 0; }
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
 }
 @keyframes rock-boat {
   0% { transform: rotate(-10deg) translateY(0); }
@@ -872,7 +882,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 .leaflet-tooltip.landmark-map-label::before { border-right-color: rgba(8, 17, 12, 0.9); }
 .leaflet-container.landmark-labels-visible .leaflet-tooltip.landmark-map-label { display: block; }
-
 .historical-region { cursor: pointer; transition: filter 0.18s ease, fill-opacity 0.18s ease; }
 .historical-region:hover, .historical-region.is-selected {
   filter: drop-shadow(0 0 6px rgba(244, 207, 126, 0.7));
@@ -1392,13 +1401,13 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
   .event-card {
     top: 54px;
-    left: 50%;
+    left: 8px;
     right: auto;
-    width: min(370px, calc(100% - 76px));
+    width: min(250px, calc(64% - 8px));
     max-width: calc(100% - 76px);
     max-height: calc(100% - 186px);
     padding: 12px 14px;
-    transform: translateX(-50%);
+    transform: none;
   }
   .event-card > * { min-width: 0; }
   .event-card p { white-space: normal; overflow-wrap: anywhere; }

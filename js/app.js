@@ -240,8 +240,8 @@
     return L.divIcon({
       className: `campaign-marker ${active ? "is-active" : ""}`,
       html: `<div class="marker-core" style="--marker-color:${meta.color}">${meta.icon}</div>`,
-      iconSize: [22, 22],
-      iconAnchor: [11, 11]
+      iconSize: active ? [40, 40] : [22, 22],
+      iconAnchor: active ? [20, 20] : [11, 11]
     });
   }
 
@@ -923,7 +923,7 @@
       if (!tip) return;
       const ll = lm.getLatLng();
       const close = Math.abs(ll.lat - event.lat) < 0.25 && Math.abs(ll.lng - event.lng) < 0.25;
-      tip.style.visibility = close && RENAMING_EVENTS[event.title] ? "hidden" : "";
+      tip.style.visibility = close ? "hidden" : "";
     });
 
     if (RAPID_EVENTS.includes(event.title)) {
@@ -1040,7 +1040,11 @@
     els.eventCard.setAttribute("aria-hidden", String(detailsDismissed));
     els.eventCard.style.borderTopColor = PHASE_COLORS[event.phase] || "#3ba176";
 
-    markers.forEach((m, i) => m.setIcon(markerIcon(EVENTS[i], i === index)));
+    markers.forEach((m, i) => {
+      const active = i === index;
+      m.setIcon(markerIcon(EVENTS[i], active));
+      m.setZIndexOffset(active ? 1500 : 0);
+    });
     routePast.setLatLngs(routeThrough(index));
     routeFuture.setLatLngs(routeFrom(index));
     if (!fromAnimation) routeDotMarker.setLatLng(eventCoords[index]);
@@ -1052,11 +1056,12 @@
     if (activeRow) activeRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
 
     if (pan && followRoute) {
-      const targetZoom = event.phase === "River of Doubt" ? Math.min(Math.max(map.getZoom(), 6), 8) : Math.min(Math.max(map.getZoom(), 5), 7);
+      const targetZoom = 11;
       const targetLatLng = L.latLng(event.lat, event.lng);
-      if (map.getSize().x > 900 && !detailsDismissed) {
+      if (!detailsDismissed) {
         const pt = map.project(targetLatLng, targetZoom);
-        const shifted = map.unproject(L.point(pt.x - 155, pt.y), targetZoom);
+        const focusOffset = map.getSize().x > 900 ? 155 : map.getSize().x * 0.25;
+        const shifted = map.unproject(L.point(pt.x - focusOffset, pt.y), targetZoom);
         map.flyTo(shifted, targetZoom, { duration: 0.85 });
       } else {
         map.flyTo(targetLatLng, targetZoom, { duration: 0.85 });
