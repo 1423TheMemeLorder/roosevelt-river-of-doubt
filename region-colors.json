@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "atlas": "Roosevelt - The River of Doubt",
+  "regionColors": {
+    "pre-trip-us": "#7C5CBF",
+    "southern-cone": "#4DB6AC",
+    "pantanal": "#4D9162",
+    "planalto-telegraph": "#B8893C",
+    "river-of-doubt": "#C94C44",
+    "lower-amazon": "#2B7A5B"
+  }
+}
