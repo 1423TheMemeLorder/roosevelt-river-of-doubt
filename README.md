@@ -1,8 +1,6 @@
 # Roosevelt - The River of Doubt
 
-An interactive, source-aware historical atlas tracing Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 journey across South America and down the Rio da Dúvida (River of Doubt). It distinguishes what contemporary maps showed from what was already known to local and Indigenous communities, and marks approximate event locations as estimates.
-
-The map preview shows the expanded chronology; the default interactive view starts with the core expedition route.
+An interactive, source-aware historical atlas tracing Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 journey across South America and down the Rio da Dúvida (River of Doubt). It distinguishes what contemporary maps showed from what was already known to local and Indigenous communities, and marks approximate event locations as estimates. The map preview shows the expanded chronology; the default interactive view starts with the core expedition route.
 
 ![Roosevelt - The River of Doubt historical atlas in expanded context view](assets/map_preview.png)
 
@@ -18,9 +16,7 @@ Prefer to run the atlas on your own machine?
 2. Extract the downloaded archive.
 3. Open `index.html` in your browser.
 
-
 > **Note:** An internet connection is needed to load map tiles and external interface resources.
-
 
 ## Controls
 
@@ -36,35 +32,6 @@ Prefer to run the atlas on your own machine?
 | Follow active marker smoothly | **Follow camera** button |
 | Inspect historical photos & waterfalls in high resolution | Click any event photo, person portrait, or waterfall/landmark popup thumbnail |
 | Jump straight to River of Doubt gorge (`Passo da Linha`) | **Rio Roosevelt** button |
-
-## Repository Layout
-
-```text
-|-- index.html            # Layout, SEO metadata (Open Graph, Twitter, JSON-LD), dialogs & lightbox
-|-- .nojekyll             # Publish the static root directly on GitHub Pages
-|-- .gitignore            # Ignore local caches, dependencies and debug files
-|-- map_preview.png       # Overview map preview image
-|-- css/styles.css        # Amazonian dark-emerald & antique gold atlas theme + responsive breakpoints
-|-- js/
-|   |-- app.js            # Leaflet 1914 map, route interpolation, search, profiles & photo lightbox
-|   |-- expeditionData.js # 57 events, source metadata, routes, profiles, landmarks & hydrology
-|   +-- world1914.js      # Schematic political-outline overlay; not authoritative historic boundary geometry
-|-- data/expedition-events.geojson # WGS84 point export with date and location confidence
-|-- scripts/              # GeoJSON exporter and dependency-free validator
-|-- HISTORICAL_AUDIT.md   # Research corrections and claim-level limits
-|-- SOURCE_REGISTER.md    # Source classification, locator and consultation status
-|-- GEOLOCATION_REPORT.md # Coordinate methods, confidence and unresolved fixes
-|-- DATA_SCHEMA.md        # Event and provenance field definitions
-|-- VALIDATION_REPORT.md  # Automated consistency check results
-|-- UNRESOLVED_RESEARCH.md # Open archival and mapping questions
-|-- CHANGELOG.md          # Research and product changes
-|-- PUBLISHING.md         # Static GitHub Pages setup and pre-publish checks
-|-- assets/favicon.svg    # Expedition compass emblem
-|-- region-colors.json    # Default customizable ecological/region overlay palette
-|-- robots.txt            # Crawler indexing configuration
-|-- sitemap.xml           # Search engine sitemap with expedition deep links
-+-- README.md             # Project documentation
-```
 
 ## Historical Basis
 
@@ -86,11 +53,3 @@ Prefer to run the atlas on your own machine?
 The main route is schematic. Pins use contemporary survey coordinates when the sources provide them; otherwise they mark an estimated location or river reach. Roosevelt and Rondon sometimes recorded different positions or details, which are called out in the event notes. The political overlay is simplified and should not be read as a precise reconstruction of 1914 boundaries.
 
 The expedition charted the river's outlet and connected course for outside geographers. Rondon had surveyed parts of the headwaters, and local residents, rubber workers, and Indigenous communities knew sections of the river and region before the expedition.
-
-## Validate and export
-
-Run the dependency-free consistency checks with node scripts/validate-atlas.js. Regenerate the point export from the event records with node scripts/export-atlas-geojson.js. The GeoJSON uses longitude and latitude in WGS84 (RFC 7946) and carries the event's source and uncertainty metadata.
-
-## Research and publishing records
-
-See [HISTORICAL_AUDIT.md](HISTORICAL_AUDIT.md), [SOURCE_REGISTER.md](SOURCE_REGISTER.md), [GEOLOCATION_REPORT.md](GEOLOCATION_REPORT.md), [DATA_SCHEMA.md](DATA_SCHEMA.md), [VALIDATION_REPORT.md](VALIDATION_REPORT.md), and [UNRESOLVED_RESEARCH.md](UNRESOLVED_RESEARCH.md). Static hosting instructions are in [PUBLISHING.md](PUBLISHING.md).

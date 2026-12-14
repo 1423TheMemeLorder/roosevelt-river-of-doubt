@@ -18,7 +18,7 @@ dist/
 build/
 
 # Temporary browser profiles and screenshots created during local QA
-.tmp-atlas-chrome*/
+.tmp-atlas-*/
 
 # Local environment files
 .env

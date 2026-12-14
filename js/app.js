@@ -1109,7 +1109,10 @@
       els.confidenceNote.append(" This event pin does not define a separate stop on the main route.");
     }
     renderEventEvidence(event);
-    els.eventPosition.textContent = `${availableIndices.indexOf(index) + 1} / ${availableIndices.length}`;
+    const position = availableIndices.indexOf(index);
+    els.eventPosition.innerHTML = `<b>${position + 1}</b> / ${availableIndices.length}`;
+    document.querySelector("#prevEvent").disabled = position <= 0;
+    document.querySelector("#nextEvent").disabled = position >= availableIndices.length - 1;
 
     els.telemetryPhase.textContent = event.phase;
     els.telemetryHealth.textContent = event.healthStatus;

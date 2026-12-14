@@ -197,19 +197,23 @@
           <dl class="decision-grid" id="decisionGrid"></dl>
           <div class="confidence-note" id="confidenceNote"></div>
           <section class="event-evidence" id="eventEvidence" aria-live="polite"></section>
-          <div class="card-nav">
-            <button id="prevEvent" class="nav-button" aria-label="Previous event">&lt; Previous</button>
-            <span id="eventPosition">- / -</span>
-            <button id="nextEvent" class="nav-button" aria-label="Next event">Next &gt;</button>
-          </div>
         </article>
 
         <div class="playback" role="group" aria-label="Expedition animation controls">
-          <button class="play-button" id="playButton" aria-label="Play timeline"><span id="playIcon"><svg aria-hidden="true" viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg></span></button>
+          <div class="playback-transport" role="group" aria-label="Event navigation and playback">
+            <button class="step-button" id="prevEvent" type="button" aria-label="Previous event" title="Previous event">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>
+            </button>
+            <button class="play-button" id="playButton" type="button" aria-label="Play timeline"><span id="playIcon"><svg aria-hidden="true" viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg></span></button>
+            <button class="step-button" id="nextEvent" type="button" aria-label="Next event" title="Next event">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg>
+            </button>
+          </div>
           <div class="playback-main">
             <div class="playback-meta">
               <strong id="playbackDate">Sept 3, 1902</strong>
               <span id="playbackTitle">Pittsfield Trolley Collision</span>
+              <span id="eventPosition" aria-label="Event position">- / -</span>
             </div>
             <input id="timelineRange" type="range" min="0" max="1" value="0" step="1" aria-label="Expedition timeline" />
             <div class="era-labels">
