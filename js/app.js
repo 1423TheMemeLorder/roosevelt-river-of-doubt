@@ -13,6 +13,7 @@
     EVENTS,
     CANOE_LOG,
     ROUTE_VIA,
+    ROUTE_CONTEXT_EVENTS,
     AUXILIARY_BRANCHES,
     HISTORIC_COUNTRY_LABELS,
     HISTORIC_LABELS,
@@ -178,6 +179,7 @@
   const eventCoords = EVENTS.map(e => [e.lat, e.lng]);
   let routeIndices = [];
   let routeSegments = [];
+  let routePositions = [];
   let routeCoords = [];
 
   function flattenRoute(segments) {
@@ -186,14 +188,19 @@
   function rebuildRouteSegments() {
     routeIndices = EVENTS.map((event, index) => index)
       .filter(index => showExtraContext || !EVENTS[index].supplemental);
+    routePositions = eventCoords.slice();
     routeSegments = EVENTS.map((_, index) => [eventCoords[index]]);
-    let previousIndex = null;
+    let previousPosition = null;
     routeIndices.forEach(index => {
       const event = EVENTS[index];
-      routeSegments[index] = previousIndex === null
-        ? [eventCoords[index]]
-        : [eventCoords[previousIndex], ...(ROUTE_VIA[event.id] || []), eventCoords[index]];
-      previousIndex = index;
+      const isContext = ROUTE_CONTEXT_EVENTS.has(event.id);
+      const position = isContext && previousPosition ? previousPosition : eventCoords[index];
+      routePositions[index] = position;
+      const via = isContext ? [] : (ROUTE_VIA[event.id] || []);
+      const points = previousPosition ? [previousPosition, ...via, position] : [position];
+      routeSegments[index] = points.filter((point, i) =>
+        i === 0 || point[0] !== points[i - 1][0] || point[1] !== points[i - 1][1]);
+      previousPosition = position;
     });
     routeCoords = flattenRoute(routeIndices.map(index => routeSegments[index]));
   }
@@ -203,7 +210,7 @@
   function routeFrom(idx) {
     const futureIndices = routeIndices.filter(index => index > idx);
     const future = flattenRoute(futureIndices.map(index => routeSegments[index]));
-    return future.length ? [eventCoords[idx], ...future.slice(1)] : [eventCoords[idx]];
+    return [routePositions[idx], ...future.slice(1)];
   }
 
   rebuildRouteSegments();
@@ -249,8 +256,13 @@
   // Subtle emerald-amber highlight along the River of Doubt route
   const doubtStartIdx = EVENTS.findIndex(e => e.id === "passo-da-duvida-1914");
   const doubtEndIdx = EVENTS.findIndex(e => e.id === "aripuana-1914");
-  const doubtCoords = flattenRoute(routeSegments.slice(doubtStartIdx, doubtEndIdx + 1));
-  L.polyline(doubtCoords, {
+  function doubtCorridor() {
+    if (doubtStartIdx < 0 || doubtEndIdx <= doubtStartIdx) return [];
+    // The leg indexed by the launch event is the approach, not the descent.
+    return [[routePositions[doubtStartIdx]], ...routeSegments.slice(doubtStartIdx + 1, doubtEndIdx + 1)]
+      .flatMap((leg, index) => index === 0 ? leg : leg.slice(1));
+  }
+  const doubtRoute = L.polyline(doubtCorridor(), {
     smoothFactor: 0,
     color: "#1b7855",
     opacity: 0.34,
@@ -284,7 +296,7 @@
     markers.push(marker);
   });
 
-  const routeDotMarker = L.marker(eventCoords[currentIndex], {
+  const routeDotMarker = L.marker(routePositions[currentIndex], {
     icon: L.divIcon({
       className: "route-dot-marker",
       html: '<div class="route-dot"></div>',
@@ -961,6 +973,8 @@
     }
     rebuildRouteSegments();
     routeBase.setLatLngs(routeCoords);
+    doubtRoute.setLatLngs(doubtCorridor());
+    routeDotMarker.setLatLng(routePositions[currentIndex]);
     syncTimelineRange();
     renderTimeline();
     applyFilters();
@@ -1091,6 +1105,9 @@
     els.decisionGrid.innerHTML = gridHtml;
 
     els.confidenceNote.textContent = `Date: ${event.datePrecision} (${event.dateConfidence}). Location: ${event.geo.confidence}. ${event.confidence}`;
+    if (ROUTE_CONTEXT_EVENTS.has(event.id)) {
+      els.confidenceNote.append(" This event pin does not define a separate stop on the main route.");
+    }
     renderEventEvidence(event);
     els.eventPosition.textContent = `${availableIndices.indexOf(index) + 1} / ${availableIndices.length}`;
 
@@ -1111,7 +1128,7 @@
     });
     routePast.setLatLngs(routeThrough(index));
     routeFuture.setLatLngs(routeFrom(index));
-    if (!fromAnimation) routeDotMarker.setLatLng(eventCoords[index]);
+    if (!fromAnimation) routeDotMarker.setLatLng(routePositions[index]);
 
     triggerSpecialEffects(event, index);
     renderTimeline();
@@ -1228,7 +1245,7 @@
     map.getContainer().classList.remove("route-playing");
     if (animationFrame !== null) cancelAnimationFrame(animationFrame);
     animationFrame = null;
-    routeDotMarker.setLatLng(eventCoords[currentIndex]);
+    routeDotMarker.setLatLng(routePositions[currentIndex]);
     routePast.setLatLngs(routeThrough(currentIndex));
     routeFuture.setLatLngs(routeFrom(currentIndex));
     els.playIcon.innerHTML = PLAY_SVG;
@@ -1239,7 +1256,7 @@
   // Sources dialog
   function buildSources() {
     document.querySelector("#sourceList").innerHTML = Object.values(SOURCES)
-      .map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${escapeHTML(s.label)}</a><small>${escapeHTML(s.classification || "Source")}${s.author ? ` · ${escapeHTML(s.author)}` : ""}${s.publicationDate ? ` · ${escapeHTML(s.publicationDate)}` : ""}<br>${escapeHTML(s.verification || "Link recorded; claim-specific passage not yet audited")}${s.locator ? ` · ${escapeHTML(s.locator)}` : ""}</small></li>`)
+      .map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${escapeHTML(s.label)}</a><small>${escapeHTML(s.classification || "Source")}${s.author ? ` | ${escapeHTML(s.author)}` : ""}${s.publicationDate ? ` | ${escapeHTML(s.publicationDate)}` : ""}<br>${escapeHTML(s.verification || "Link recorded; claim-specific passage not yet audited")}${s.locator ? ` | ${escapeHTML(s.locator)}` : ""}</small></li>`)
       .join("");
   }
 
@@ -1252,7 +1269,7 @@
       const source = SOURCES[item.sourceKey];
       if (!event) return "";
       const count = item.countSnapshot === undefined ? "Count not stated" : `${item.countSnapshot} canoes reported`;
-      return `<li><button type="button" class="canoe-log-event" data-canoe-event="${escapeHTML(event.id)}"><strong>${escapeHTML(item.date)} · ${escapeHTML(item.title)}</strong><small>${escapeHTML(count)} · ${escapeHTML(item.countNote || "")}</small></button><p>${escapeHTML(item.detail)}</p><small>${source ? `<a href="${source.url}" target="_blank" rel="noopener">${escapeHTML(source.label)}</a>` : "Source not linked"} · ${escapeHTML(item.locator || "Locator not recorded")}</small></li>`;
+      return `<li><button type="button" class="canoe-log-event" data-canoe-event="${escapeHTML(event.id)}"><strong>${escapeHTML(item.date)} | ${escapeHTML(item.title)}</strong><small>${escapeHTML(count)} | ${escapeHTML(item.countNote || "")}</small></button><p>${escapeHTML(item.detail)}</p><small>${source ? `<a href="${source.url}" target="_blank" rel="noopener">${escapeHTML(source.label)}</a>` : "Source not linked"} | ${escapeHTML(item.locator || "Locator not recorded")}</small></li>`;
     }).join("");
     roster.innerHTML = PEOPLE.map(person => `<button type="button" data-canoe-person="${escapeHTML(person.id)}"><strong>${escapeHTML(person.name)}</strong><small>${escapeHTML(person.role)}</small></button>`).join("");
     list.querySelectorAll("[data-canoe-event]").forEach(button => button.addEventListener("click", () => {
@@ -1278,21 +1295,21 @@
     const claims = (event.evidence || []).map(item => {
       const source = SOURCES[item.sourceKey];
       const link = source ? `<a href="${source.url}" target="_blank" rel="noopener">${escapeHTML(source.label)}</a>` : escapeHTML(item.sourceKey || "Unlinked source");
-      const quote = item.quote ? `<blockquote>“${escapeHTML(item.quote)}”</blockquote>` : "";
+      const quote = item.quote ? `<blockquote>"${escapeHTML(item.quote)}"</blockquote>` : "";
       return `<li>${link}${item.locator ? ` <span class="evidence-locator">${escapeHTML(item.locator)}</span>` : ""}<p>${escapeHTML(item.claim || "")}</p>${quote}<small>${escapeHTML(item.status || "Source recorded")}</small></li>`;
     }).join("");
     const alternatives = (event.alternativeDates || []).length
-      ? `<p><b>Alternative dates:</b> ${event.alternativeDates.map(escapeHTML).join(" · ")}</p>` : "";
+      ? `<p><b>Alternative dates:</b> ${event.alternativeDates.map(escapeHTML).join(" | ")}</p>` : "";
     const geo = event.geo || {};
     const coords = Number.isFinite(geo.lat) && Number.isFinite(geo.lng)
       ? `<p><b>Mapped position:</b> ${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)} (WGS84 display)</p>`
       : "<p><b>Mapped position:</b> no coordinates recorded</p>";
     const original = geo.originalObservation
-      ? `<p><b>Reported coordinates:</b> ${escapeHTML(JSON.stringify(geo.originalObservation))}${geo.originalReferenceSystem ? ` · ${escapeHTML(geo.originalReferenceSystem)}` : ""}</p>` : "";
+      ? `<p><b>Reported coordinates:</b> ${escapeHTML(JSON.stringify(geo.originalObservation))}${geo.originalReferenceSystem ? ` | ${escapeHTML(geo.originalReferenceSystem)}` : ""}</p>` : "";
     const linkedPeople = PEOPLE.filter(person => (person.eventIds || []).includes(event.id));
     const people = linkedPeople.length
       ? `<div class="evidence-people"><b>People linked to this event:</b> ${linkedPeople.map(p => `<button type="button" data-evidence-person="${escapeHTML(p.id)}">${escapeHTML(p.name)}</button>`).join(" ")}</div>` : "";
-    box.innerHTML = `<h3>Source &amp; location record</h3><p><b>Date precision:</b> ${escapeHTML(event.datePrecision)} · <b>assessment:</b> ${escapeHTML(event.dateConfidence)}.</p>${alternatives}<p><b>Location assessment:</b> ${escapeHTML(geo.confidence || "unassessed")} · ${escapeHTML(geo.method || "Method not recorded")}</p>${coords}${original}${people}${claims ? `<h4>Claim notes</h4><ol>${claims}</ol>` : ""}${sourceLinks ? `<h4>Linked sources</h4><ul>${sourceLinks}</ul>` : "<p>No event-level sources have been linked.</p>"}`;
+    box.innerHTML = `<h3>Source &amp; location record</h3><p><b>Date precision:</b> ${escapeHTML(event.datePrecision)} | <b>assessment:</b> ${escapeHTML(event.dateConfidence)}.</p>${alternatives}<p><b>Location assessment:</b> ${escapeHTML(geo.confidence || "unassessed")} | ${escapeHTML(geo.method || "Method not recorded")}</p>${coords}${original}${people}${claims ? `<h4>Claim notes</h4><ol>${claims}</ol>` : ""}${sourceLinks ? `<h4>Linked sources</h4><ul>${sourceLinks}</ul>` : "<p>No event-level sources have been linked.</p>"}`;
     box.querySelectorAll("[data-evidence-person]").forEach(button => button.addEventListener("click", () => openPersonProfile(button.dataset.evidencePerson)));
   }
 
@@ -1428,7 +1445,10 @@
   document.querySelector("#nextEvent").addEventListener("click", () => stepTimeline(1));
   document.querySelector("#riverJumpButton").addEventListener("click", focusRiverOfDoubt);
   document.querySelector("#focusAmazonBtn").addEventListener("click", focusRiverOfDoubt);
-  document.querySelector("#latestButton").addEventListener("click", () => selectEvent(EVENTS.length - 1, true, false, true));
+  document.querySelector("#latestButton").addEventListener("click", () => {
+    const index = EVENTS.findIndex(event => event.id === "nyc-return-1914");
+    if (index >= 0) selectEvent(index, true, false, true);
+  });
   document.querySelector("#cardClose").addEventListener("click", () => {
     detailsDismissed = true;
     els.eventCard.classList.add("is-empty");

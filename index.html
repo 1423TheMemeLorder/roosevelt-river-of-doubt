@@ -3,56 +3,52 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="An interactive historical atlas of Theodore Roosevelt and Cândido Rondon's 1913-1914 South American expedition, with source notes and approximate locations along the Rio da Dúvida." />
-  <meta name="keywords" content="Theodore Roosevelt, River of Doubt, Rio Roosevelt, Cândido Rondon, Amazon expedition, 1913 1914, Kermit Roosevelt, Through the Brazilian Wilderness, historical atlas, Mato Grosso, Telegraphic Commission" />
-  <meta name="author" content="Roosevelt Amazon Expedition Atlas" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#08120c" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Roosevelt - The River of Doubt" />
-  <meta property="og:title" content="Roosevelt - The River of Doubt (1902-1914) - Animated Expedition Atlas" />
-  <meta property="og:description" content="Explore a source-aware historical atlas of the Roosevelt-Rondon expedition, with event records, date and location confidence, and a canoe chronology." />
-  <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/River-doubt-team.jpg/500px-River-doubt-team.jpg" />
-  <meta property="og:image:alt" content="Members of the 1913-1914 Roosevelt-Rondon Scientific Expedition including Theodore Roosevelt, Kermit Roosevelt, and Colonel Cândido Rondon" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Roosevelt - The River of Doubt (1902-1914)" />
-  <meta name="twitter:description" content="Interactive 1914 historical expedition map tracing Theodore Roosevelt and Colonel Rondon through South America and the Rio Roosevelt." />
-  <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/River-doubt-team.jpg/500px-River-doubt-team.jpg" />
-  <title>Roosevelt - The River of Doubt (1902-1914) | Amazon Expedition Atlas</title>
+  <title>River of Doubt Expedition Map | Roosevelt-Rondon, 1913-1914</title>
+  <meta name="description" content="Trace the 1913-1914 Roosevelt-Rondon expedition on an interactive map, with a River of Doubt timeline, historical sources, and notes on uncertain locations.">
+  <link rel="canonical" href="https://1423thememelorder.github.io/roosevelt-river-of-doubt/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="River of Doubt Expedition Atlas">
+  <meta property="og:url" content="https://1423thememelorder.github.io/roosevelt-river-of-doubt/">
+  <meta property="og:title" content="River of Doubt Expedition Map | Roosevelt-Rondon, 1913-1914">
+  <meta property="og:description" content="Trace the 1913-1914 Roosevelt-Rondon expedition on an interactive map, with a River of Doubt timeline, historical sources, and notes on uncertain locations.">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/f/fa/River-doubt-team.jpg">
+  <meta property="og:image:alt" content="Archival group photograph associated with the Roosevelt-Rondon expedition">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="River of Doubt Expedition Map | Roosevelt-Rondon, 1913-1914">
+  <meta name="twitter:description" content="Trace the 1913-1914 Roosevelt-Rondon expedition on an interactive map, with a River of Doubt timeline, historical sources, and notes on uncertain locations.">
+  <meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/f/fa/River-doubt-team.jpg">
+  <meta name="twitter:image:alt" content="Archival group photograph associated with the Roosevelt-Rondon expedition">
+  <meta name="theme-color" content="#08120c">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Roosevelt - The River of Doubt",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web",
-    "description": "Interactive historical atlas documenting Theodore Roosevelt and Colonel Cândido Rondon's 1913-1914 expedition, including source notes and approximate event locations.",
-    "inLanguage": "en",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/River-doubt-team.jpg/500px-River-doubt-team.jpg",
-    "about": {
-      "@type": "HistoricalEvent",
-      "name": "Roosevelt-Rondon Scientific Expedition",
-      "startDate": "1913-10-04",
-      "endDate": "1914-06-16",
-      "location": {
-        "@type": "Place",
-        "name": "Rio Roosevelt (River of Doubt), Mato Grosso & Amazonas, Brazil"
-      }
-    }
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "River of Doubt Expedition Atlas",
+  "url": "https://1423thememelorder.github.io/roosevelt-river-of-doubt/",
+  "description": "Trace the 1913-1914 Roosevelt-Rondon expedition on an interactive map, with a River of Doubt timeline, historical sources, and notes on uncertain locations.",
+  "inLanguage": "en",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/River-doubt-team.jpg",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web browser",
+  "about": {
+    "@type": "Thing",
+    "name": "Roosevelt-Rondon Scientific Expedition (1913-1914)"
+  },
+  "isAccessibleForFree": true
+}
   </script>
 </head>
 <body>
+  <noscript><p class="atlas-noscript">The interactive map needs JavaScript. <a href="expedition-history/">Read the expedition history and timeline</a> without it.</p></noscript>
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-main">
         <div class="brand-block">
-          <div class="eyebrow">EXPEDITION ATLAS (1902-1914)</div>
-          <h1>Roosevelt <span>The River of Doubt</span></h1>
+          <div class="eyebrow">ROOSEVELT-RONDON EXPEDITION | 1913-1914</div>
+          <h1>River of Doubt <span>Expedition Map</span></h1>
         </div>
 
         <div class="search-shell" id="searchShell">
@@ -99,15 +95,19 @@
             <h2>Expedition log</h2>
           </div>
           <div class="sidebar-meta">
-            <strong id="eventCount">0</strong> events, <span id="distanceEstimate">0k</span> km
+            <strong id="eventCount">0</strong> events, <span id="distanceEstimate" title="Length of the schematic map line, not a measured historical distance">0k</span> km mapped
           </div>
         </div>
         <div class="timeline-heading">
-          <span>1902-1914</span>
+          <span>Journey milestones</span>
           <div class="timeline-jumps">
             <button id="riverJumpButton" class="text-button">River of Doubt</button>
-            <button id="latestButton" class="text-button">London Return</button>
+            <button id="latestButton" class="text-button">New York return</button>
           </div>
+        </div>
+        <div class="atlas-intro">
+          <p>Follow the 1913-1914 Roosevelt-Rondon expedition from the Paraguay River to Brazil's Rio da Dúvida, now Rio Roosevelt. The canoe descent began on 27 February 1914.</p>
+          <a href="expedition-history/">Read the expedition history and sources</a>
         </div>
         <section class="event-list" id="eventList" aria-live="polite"></section>
       </aside>
@@ -266,7 +266,7 @@
     <h3>Medical &amp; political toll at a glance</h3>
     <ul>
       <li><b>Pre-trip injuries:</b> In 1902 Roosevelt bruised his leg below the knee; the injury later developed an abscess that was treated surgically. The sources do not establish that it caused his 1914 leg infection. A bullet from the 1912 Milwaukee shooting remained in his chest during the expedition.</li>
-      <li><b>River illnesses and losses:</b> Roosevelt bruised his leg on April 4, the day after Paixão was killed. His book describes a fever lasting about forty-eight hours; a later family account reports a temperature near 105°F. Rondon's report says another canoe was lost at Paixão Falls on April 6, leaving four. Simplicio and Paixão died; Julio disappeared, and his fate is unknown.</li>
+      <li><b>River illnesses and losses:</b> Roosevelt bruised his leg on April 4, the day after Paixão was killed. His book describes a fever lasting about forty-eight hours; later accounts of the exact temperature and a request to be left behind are not established by that passage. Rondon's report says another canoe was lost at Paixão Falls on April 6, leaving four. Simplicio and Paixão died; Julio disappeared, and his fate is unknown.</li>
       <li><b>Public presentations:</b> Roosevelt presented the expedition's route and survey to the National Geographic Society and the Royal Geographical Society in 1914. These events are recorded as presentations, not as evidence of unanimous scientific vindication.</li>
     </ul>
     <h3>Primary and reference works</h3>
@@ -280,7 +280,7 @@
     <h2>How to explore the atlas</h2>
     <ul>
       <li><b>Play (<kbd>Space</kbd>)</b> animates the expedition route - switching automatically between ocean steamer, dugout canoe, fever warnings, rapids, and river renaming ceremonies.</li>
-      <li><b>Drag the timeline</b> or use <kbd>Left</kbd> / <kbd>Right</kbd> to follow the core October 1913–May 1914 journey.</li>
+      <li><b>Drag the timeline</b> or use <kbd>Left</kbd> / <kbd>Right</kbd> to follow the core October 1913-May 1914 journey, including the return to New York.</li>
       <li><b>Extra context</b> in the top strip is off by default. Check it to add background and later events; searching for one of those events reveals it automatically.</li>
       <li><b>Search (<kbd>/</kbd>)</b> any person (Roosevelt, Rondon, Kermit, Cajazeira, Simplicio, Savage Landor), event, camp, port, or medical crisis.</li>
       <li><b>Filter</b> Political events, Ports, Camps &amp; rapids, Sickness &amp; injuries, or Historical/science milestones from the command strip.</li>

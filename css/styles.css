@@ -1555,3 +1555,10 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .map-legend { bottom: calc(66px + env(safe-area-inset-bottom)); }
   .legend-toggle { bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
+
+/* Static historical introduction and JavaScript fallback. */
+.sidebar { grid-template-rows: auto auto auto minmax(0, 1fr); }
+.atlas-intro { padding: 0.6rem 1rem 0.8rem; color: #c4d4c6; font-size: 0.75rem; line-height: 1.45; }
+.atlas-intro p { margin: 0 0 0.35rem; }
+.atlas-intro a, .atlas-noscript a { color: #f4cf7e; text-decoration: underline; }
+.atlas-noscript { position: absolute; z-index: 2000; inset: auto 0 0; margin: 0; padding: 1rem; background: #08120c; color: #ecf0e6; }

@@ -147,6 +147,14 @@ window.ATLAS_DATA = (() => {
       locator: "Front-page report describes Roosevelt's lecture, White House call and other Washington events.",
       verification: "full OCR text inspected"
     },
+    natureLondon1914: {
+      label: "John W. Evans, Mr. Roosevelt in Brazil (Nature, 25 June 1914)",
+      url: "https://www.nature.com/articles/093432a0",
+      classification: "contemporary scientific journal report",
+      publicationDate: "1914-06-25",
+      locator: "Nature 93, pp. 432-433; opening sentence dates the meeting to June 16",
+      verification: "opening sentence inspected"
+    },
     rooseveltMemorialVolume: {
       label: "The Works of Theodore Roosevelt, Memorial Edition, vol. 6 (1926), introductory account",
       url: "https://upload.wikimedia.org/wikipedia/commons/8/8f/The_Works_of_Theodore_Roosevelt_Memorial_Edition_06.pdf#page=40",
@@ -594,7 +602,7 @@ window.ATLAS_DATA = (() => {
       id: "rio-1913",
       year: "1913",
       date: "21-26 Oct 1913",
-      title: "Rio de Janeiro pact with Rondon",
+      title: "Rio de Janeiro: Lauro Müller proposes the river survey",
       place: "Rio de Janeiro, Brazil",
       lat: -22.9068, lng: -43.1729,
       type: "political",
@@ -921,14 +929,14 @@ window.ATLAS_DATA = (() => {
     E({
       id: "utiariti-1914",
       year: "1914",
-      date: "3-7 Feb 1914",
-      title: "Utiarity Falls: Zahm turns back; Fiala branch formed",
+      date: "3 Feb 1914",
+      title: "Main party leaves Utiariti; Fiala stays for the Papagaio branch",
       place: "Salto Utiariti Telegraph Station, Papagaio River, Brazil",
       lat: -13.0262, lng: -58.2816,
       type: "camp",
       categories: ["camp", "political", "historical"],
       phase: "Planalto & Telegraph",
-      summary: "Father John Zahm turns back from Rondon's telegraph post at Utiariti with his attendant Sigg; Roosevelt's published account records the departure but gives no reason. On February 3, Anthony Fiala and Lt. Alcides Lauriodó de Sant'Anna are assigned a separate route down the Papagaio, Juruena, and Tapajós. Rondon dates their Papagaio descent to February 7.",
+      summary: "Roosevelt dates the main party's departure from Utiariti to February 3. Fiala and Lieutenant Lauriadó stayed to take the Papagaio, Juruena, and Tapajós route; Rondon dates their Papagaio descent to February 7. Zahm and Sigg turned back from Utiariti; Roosevelt gives no exact day or reason for their departure.",
       decision: "Zahm returned toward Tapirapuã; Fiala and Lauriodó's group took the separate river route while the main party continued northwest.",
       outcome: "Roosevelt reports that the Papagaio canoe overturned and Fiala nearly drowned; Rondon dates the accident to February 7. Roosevelt says the pair reached Manaus on March 26; the main party continued north.",
       politicalNote: "The telegraph line extended state infrastructure through Indigenous territories. Rondon described posts as contact points, but the history of these encounters was more complex than the expedition's account alone shows.",
@@ -986,7 +994,7 @@ window.ATLAS_DATA = (() => {
       dateConfidence: "contemporary-participant-report",
       locationConfidence: "historical_survey_fix",
       locationMethod: "Rondon's survey coordinates converted from the Rio de Janeiro meridian to Greenwich",
-      originalCoordinates: {"latitude":"12°03′56.8″ S","longitude":"17°11′34.6″ W of Rio de Janeiro meridian"},
+      originalCoordinates: {"latitude":"12 deg 03'56.8" S","longitude":"17 deg 11'34.6" W of Rio de Janeiro meridian"},
       originalReferenceSystem: "Historical longitude referenced to Rio de Janeiro meridian; plotted coordinate converted to Greenwich longitude",
       sources: ["rondonReport","roosevelt"],
       evidence: [{"sourceKey":"rondonReport","claim":"The party reached the crossing February 25 and embarked February 27","locator":"Lecture 1, printed p. 56; Lecture 2, printed pp. 70-71","status":"report text inspected"}]
@@ -995,13 +1003,13 @@ window.ATLAS_DATA = (() => {
       id: "campos-novos-1914",
       year: "1914",
       date: "27 Feb 1914",
-      title: "Miller & Amílcar branch leaves at Passo da Linha",
+      title: "Passo da Linha: Amílcar and Miller take the Ji-Paraná route",
       place: "Passo da Linha telegraph crossing, Matto Grosso",
       lat: -12.06578, lng: -60.3655,
       type: "camp",
       categories: ["camp", "sickness", "historical"],
       phase: "Planalto & Telegraph",
-      summary: "As Roosevelt's party launched onto the Rio da Dúvida on February 27, Capt. Amílcar Botelho de Magalhães led a separate group with Leo E. Miller and Brazilian Commission members toward the Ji-Paraná/Gy-Paraná route. Rondon's report records Miller and geologist Euzébio Oliveira joining that separate survey party at the telegraph crossing.",
+      summary: "Roosevelt places the division of the party and its supplies at a camp near the Dúvida on February 24, before the launch. At the February 27 launch, the Ji-Paraná party was present at the crossing to see the canoes off. Amílcar, Miller, Mello, and Oliveira took the separate Ji-Paraná route. The February 15 stop at Campos Novos was a different event.",
       decision: "Separate the main river survey from the party assigned to the Ji-Paraná/Gy-Paraná route and additional natural-history collecting.",
       outcome: "The parties followed different routes. Roosevelt says Amílcar reached Manaus on April 10; Rondon's report gives April 6. Miller was collecting near Manaus when the river party arrived.",
       medicalNote: "The overland group dealt with poor forage and animal losses; the cited account does not establish that every mule was weakened by vampire bats.",
@@ -1009,7 +1017,7 @@ window.ATLAS_DATA = (() => {
       transport: "Separate Ji-Paraná / Gy-Paraná Party",
       healthStatus: "Mules dying; 22 men selected for river",
       healthLevel: "strained",
-      confidence: "Rondon's report dates the separation to February 27 at the telegraph crossing; the onward route is schematic",
+      confidence: "Roosevelt describes the February 24 division of supplies and the February 27 farewell. The pin marks the launch crossing, not Campos Novos or a surveyed branch track.",
       sources: ["roosevelt", "rondonReport", "miller"]
     }),
     E({
@@ -1035,7 +1043,7 @@ window.ATLAS_DATA = (() => {
       sources: ["roosevelt", "rondon", "millard"],
       locationConfidence: "conflicting_historical_observations",
       locationMethod: "Rondon's coordinate converted from Rio meridian; Roosevelt separately gives an approximate nearby camp coordinate",
-      originalCoordinates: {"Rondon":"12°03′56.8″ S, 17°11′34.6″ W of Rio meridian","Roosevelt":"about 12°01′ S, 60°15′ W Greenwich"},
+      originalCoordinates: {"Rondon":"12 deg 03'56.8" S, 17 deg 11'34.6" W of Rio meridian","Roosevelt":"about 12 deg 01' S, 60 deg 15' W Greenwich"},
       originalReferenceSystem: "Rondon longitude historically referenced to Rio de Janeiro meridian; coordinate shown in Greenwich longitude",
       dateConfidence: "contemporary-participant-report",
       personIds: ["theodore-roosevelt","candido-rondon","kermit-roosevelt","george-cherrie","jose-cajazeira","joao-lyra"],
@@ -1045,7 +1053,7 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "3-9 Mar 1914",
       title: "Navaité Rapids & upper portages",
-      place: "Navaité Gorge (11°44'S, 60°18'W), Matto Grosso",
+      place: "Navaité Gorge (11 deg 44'S, 60 deg 18'W), Matto Grosso",
       lat: -11.7333, lng: -60.3000,
       type: "camp",
       categories: ["camp", "historical"],
@@ -1057,13 +1065,13 @@ window.ATLAS_DATA = (() => {
       transport: "Portaged Dugout Canoes",
       healthStatus: "Extreme fatigue, blisters & shrinking rations",
       healthLevel: "strained",
-      confidence: "Lt. Lyra astronomic fix (11°44'S, 60°18'W)",
+      confidence: "Lt. Lyra astronomic fix (11 deg 44'S, 60 deg 18'W)",
       image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Through_the_Brazilian_wilderness_%281914%29_%2820172020493%29.jpg/500px-Through_the_Brazilian_wilderness_%281914%29_%2820172020493%29.jpg",
       imageCaption: "Plate from Through the Brazilian Wilderness (1914)",
       sources: ["roosevelt", "rondon"],
       locationConfidence: "historical_survey_fix",
       locationMethod: "Coordinate reported for the Navaité survey area; not a precise marker for every portage camp",
-      originalCoordinates: {"latitude":"11°44′ S","longitude":"60°18′ W Greenwich (as reproduced in the atlas source note)"},
+      originalCoordinates: {"latitude":"11 deg 44' S","longitude":"60 deg 18' W Greenwich (as reproduced in the atlas source note)"},
       dateConfidence: "participant-narrative-range",
     }),
     E({
@@ -1140,7 +1148,7 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "18 Mar 1914",
       title: "Rondon names the river Rio Roosevelt at Rio Kermit",
-      place: "Rio Kermit confluence (~11°23′-11°27′S; longitude approximate)",
+      place: "Rio Kermit confluence (~11 deg 23'-11 deg 27'S; longitude approximate)",
       lat: -11.4556, lng: -60.4561,
       type: "historical",
       categories: ["historical", "political"],
@@ -1148,13 +1156,13 @@ window.ATLAS_DATA = (() => {
       summary: "Rondon's expedition report dates his order naming the Rio da Dúvida as the Rio Roosevelt to March 18, at the Rio Kermit camp. Roosevelt describes the formal ceremony the morning after camping there but gives no date. The two accounts also give different latitudes for the Rio Kermit area.",
       decision: "Rondon carried out the Brazilian government's naming instruction during the descent.",
       outcome: "This was the naming ceremony. The plaque Rondon later inaugurated near the Aripuanã mouth on April 27 commemorated the name; it was not the river's first naming.",
-      confidence: "Conflicting latitude observations: Rondon reports 11°27′20″ S; Roosevelt later summarizes about 11°23′ S. Rondon's longitude is converted from the Rio de Janeiro meridian.",
+      confidence: "Conflicting latitude observations: Rondon reports 11 deg 27'20" S; Roosevelt later summarizes about 11 deg 23' S. Rondon's longitude is converted from the Rio de Janeiro meridian.",
       sources: ["roosevelt","rondonReport"],
       locationConfidence: "conflicting_historical_observations",
       locationMethod: "Rondon's 1914 survey latitude; original longitude measured west of Rio de Janeiro meridian and converted to Greenwich; Roosevelt gives an alternate approximate latitude",
-      originalCoordinates: {"latitude":"Rondon: 11°27′20″ S; Roosevelt: about 11°23′ S","longitude":"17°17′02″ W of Rio de Janeiro meridian (Rondon)"},
+      originalCoordinates: {"latitude":"Rondon: 11 deg 27'20" S; Roosevelt: about 11 deg 23' S","longitude":"17 deg 17'02" W of Rio de Janeiro meridian (Rondon)"},
       originalReferenceSystem: "Historical longitude referenced to Rio de Janeiro meridian; plotted coordinate converted to Greenwich longitude",
-      evidence: [{"sourceKey":"rondonReport","claim":"Rondon reports the Rio Kermit observation at 11°27′20″ S, 17°17′02″ west of Rio","locator":"Lecture 2, printed p. 93","status":"report text inspected"},{"sourceKey":"roosevelt","claim":"Roosevelt gives a different approximate latitude for the Rio Kermit area and describes the naming ceremony the following morning","locator":"Chapter IX, Rio Kermit passage","status":"participant account inspected"}],
+      evidence: [{"sourceKey":"rondonReport","claim":"Rondon reports the Rio Kermit observation at 11 deg 27'20" S, 17 deg 17'02" west of Rio","locator":"Lecture 2, printed p. 93","status":"report text inspected"},{"sourceKey":"roosevelt","claim":"Roosevelt gives a different approximate latitude for the Rio Kermit area and describes the naming ceremony the following morning","locator":"Chapter IX, Rio Kermit passage","status":"participant account inspected"}],
     }),
     E({
       id: "two-replacement-dugouts-1914",
@@ -1173,7 +1181,7 @@ window.ATLAS_DATA = (() => {
       transport: "Six dugout canoes by March 22",
       healthStatus: "Food and strength remain under pressure",
       healthLevel: "strained",
-      confidence: "Approximate camp; Roosevelt gives a latitude near 11°02′S, while the longitude is inferred",
+      confidence: "Approximate camp; Roosevelt gives a latitude near 11 deg 02'S, while the longitude is inferred",
       sources: ["roosevelt"]
     }),
     E({
@@ -1181,7 +1189,7 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "Late Mar-2 Apr 1914",
       title: "Cliffside gorge portage: another canoe wrecked",
-      place: "Mountain gorge on the River of Doubt (~11°25'S; longitude approximate)",
+      place: "Mountain gorge on the River of Doubt (~11 deg 25'S; longitude approximate)",
       lat: -11.416667, lng: -60.4,
       type: "camp",
       categories: ["camp", "historical"],
@@ -1193,19 +1201,19 @@ window.ATLAS_DATA = (() => {
       transport: "Five canoes reported at the foot of the gorge",
       healthStatus: "Exhaustion and food shortage worsen",
       healthLevel: "critical",
-      confidence: "Correct conversion of Roosevelt's approximate 11°25′ S description; longitude and exact site remain unknown, and the reported sequence conflicts with the earlier 11°02′ camp",
+      confidence: "Correct conversion of Roosevelt's approximate 11 deg 25' S description; longitude and exact site remain unknown, and the reported sequence conflicts with the earlier 11 deg 02' camp",
       sources: ["roosevelt"],
       locationConfidence: "conflicting_historical_observations",
       locationMethod: "Latitude converted from Roosevelt's approximate narrative description; not a surveyed fix",
-      originalCoordinates: {"latitude":"approximately 11°25′ S","longitude":"not reported"},
-      evidence: [{"sourceKey":"roosevelt","claim":"Roosevelt gives an approximate latitude of 11°25′ S for the gorge portage context","locator":"Chapter IX, canyon portage narrative","status":"participant account inspected"}],
+      originalCoordinates: {"latitude":"approximately 11 deg 25' S","longitude":"not reported"},
+      evidence: [{"sourceKey":"roosevelt","claim":"Roosevelt gives an approximate latitude of 11 deg 25' S for the gorge portage context","locator":"Chapter IX, canyon portage narrative","status":"participant account inspected"}],
     }),
     E({
       id: "paixao-killed-1914",
       year: "1914",
       date: "3 Apr 1914",
       title: "Manoel Vicente da Paixão is killed during the portage",
-      place: "Paishon Rapids portage zone (~11°12′S; longitude approximate)",
+      place: "Paishon Rapids portage zone (~11 deg 12'S; longitude approximate)",
       lat: -11.2000, lng: -60.4000,
       type: "death",
       categories: ["death", "historical", "political"],
@@ -1254,7 +1262,7 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "4 Apr 1914",
       title: "Roosevelt bruises his leg in the rapids",
-      place: "Paishon Rapids gorge, downstream reach (~11°12'S; longitude approximate)",
+      place: "Paishon Rapids gorge, downstream reach (~11 deg 12'S; longitude approximate)",
       lat: -11.2, lng: -60.4,
       type: "sickness",
       categories: ["sickness", "camp"],
@@ -1267,23 +1275,23 @@ window.ATLAS_DATA = (() => {
       transport: "Dugout Canoes & Portage",
       healthStatus: "Leg injury; later infection and abscess",
       healthLevel: "critical",
-      confidence: "11°12′ S converts to −11.2000; exact impact site and longitude are not reported",
+      confidence: "11 deg 12' S converts to -11.2000; exact impact site and longitude are not reported",
       sources: ["roosevelt", "millard"],
       locationConfidence: "approximate_historical_region",
       locationMethod: "Approximate Paishon Falls reach; latitude converted from reported degrees and minutes",
-      originalCoordinates: {"latitude":"approximately 11°12′ S","longitude":"not reported"},
+      originalCoordinates: {"latitude":"approximately 11 deg 12' S","longitude":"not reported"},
     }),
     E({
       id: "fever-camp-1914",
       year: "1914",
       date: "4-5 Apr 1914",
-      title: "Roosevelt's fever and request to be left behind",
+      title: "Roosevelt develops a severe fever during the portage",
       place: "Canyon portage downstream from Paishon Rapids (approximate)",
       lat: -11.0500, lng: -60.4000,
       type: "sickness",
       categories: ["sickness", "camp"],
       phase: "River of Doubt",
-      summary: "Roosevelt describes a sharp fever attack lasting about forty-eight hours in the sequence after Paixão's April 3 killing and the leg bruise. The source does not identify this fever as malaria. The report of a 105°F temperature and a request to be left behind is not corroborated in the Roosevelt or Rondon texts checked; it remains a later anecdote, and the morphine detail is unverified.",
+      summary: "Roosevelt describes a sharp fever attack lasting about forty-eight hours in the sequence after Paixão's April 3 killing and the leg bruise. The source does not identify this fever as malaria. The report of a 105 deg F temperature and a request to be left behind is not corroborated in the Roosevelt or Rondon texts checked; it remains a later anecdote, and the morphine detail is unverified.",
       decision: "Rondon and the party continued caring for Roosevelt while the portage proceeded.",
       outcome: "Roosevelt says the acute fever passed in about forty-eight hours. The abscess drainage took place later, after the last rapids of the chasm.",
       medicalNote: "Roosevelt's book describes a fever attack and later abscess drainage; it does not identify this fever as malaria or date the operation precisely.",
@@ -1306,12 +1314,12 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "6 Apr 1914",
       title: "Final gorge rapids, canoe loss & Rio Cardozo",
-      place: "Rio Cardozo confluence (~10°58'S, 60°24'W)",
+      place: "Rio Cardozo confluence (~10 deg 58'S, 60 deg 24'W)",
       lat: -10.9667, lng: -60.4000,
       type: "camp",
       categories: ["camp", "historical", "sickness"],
       phase: "River of Doubt",
-      summary: "Rondon's report records the loss of another canoe at Paixão Falls on April 6, leaving four. Roosevelt dates the Rio Cardozo confluence to April 6, at about 10°58′S, and names it for a Brazilian commission officer who had died of beriberi; Rondon renders the name as Capitão Cardoso. The records do not establish that the loss and confluence occurred at the same spot.",
+      summary: "Rondon's report records the loss of another canoe at Paixão Falls on April 6, leaving four. Roosevelt dates the Rio Cardozo confluence to April 6, at about 10 deg 58'S, and names it for a Brazilian commission officer who had died of beriberi; Rondon renders the name as Capitão Cardoso. The records do not establish that the loss and confluence occurred at the same spot.",
       decision: "Continue downriver after the final canyon rapids, determine the party's position, and send scouts ahead to assess cataracts below the Cardozo junction.",
       outcome: "The party continues downriver with four canoes. Roosevelt and Rondon provide different accounts of the river's distances and positions; the map pin is approximate.",
       medicalNote: "Roosevelt reports severe hunger and dysentery among members of the party during the river journey.",
@@ -1319,7 +1327,7 @@ window.ATLAS_DATA = (() => {
       transport: "Remaining Dugout Canoes",
       healthStatus: "Starvation rations, dysentery & exhaustion",
       healthLevel: "critical",
-      confidence: "Roosevelt's April 6 date and latitude (about 10°58'S); longitude approximate",
+      confidence: "Roosevelt's April 6 date and latitude (about 10 deg 58'S); longitude approximate",
       sources: ["roosevelt", "rondon", "rondonReport"]
     }),
     E({
@@ -1349,19 +1357,19 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "15 Apr 1914",
       title: "First seringueiros & the Castanho name",
-      place: "First rubber-tapper claim on Rio Castanho (~10°24'S; longitude approximate)",
+      place: "First rubber-tapper claim on Rio Castanho (~10 deg 24'S; longitude approximate)",
       lat: -10.4000, lng: -60.6500,
       type: "historical",
       categories: ["historical", "camp"],
       phase: "River of Doubt",
-      summary: "On April 15, after 48 days on the river, the party reaches a board marked J. A. at about 10°24'S, the farthest upstream claim they had encountered. An hour later they find a newly built seringueiro house; Rondon's account says the absent owner was Joaquim Antônio. The residents explain that this lower river was known to them as the Castanho.",
+      summary: "On April 15, after 48 days on the river, the party reaches a board marked J. A. at about 10 deg 24'S, the farthest upstream claim they had encountered. An hour later they find a newly built seringueiro house; Rondon's account says the absent owner was Joaquim Antônio. The residents explain that this lower river was known to them as the Castanho.",
       decision: "Approach the houses carefully; the settlers initially fear that people arriving from upriver may be Indigenous raiders.",
       outcome: "The inhabitants return and become hospitable. This is the expedition's first encounter with rubber settlers, not evidence that the region was uninhabited or unknown to its residents.",
       camp: "First seringueiro property on the lower Castanho",
       transport: "Dugout Canoes",
       healthStatus: "Roosevelt remains ill; local food and shelter are now within reach",
       healthLevel: "strained",
-      confidence: "Roosevelt gives 10°24'S; exact house and longitude are approximate",
+      confidence: "Roosevelt gives 10 deg 24'S; exact house and longitude are approximate",
       sources: ["roosevelt", "rondon"]
     }),
     E({
@@ -1369,19 +1377,19 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "21-22 Apr 1914",
       title: "Infernão Rapids & the Madeirinha confluence",
-      place: "Cachoeira do Infernão (~8°29'S, 60°47'W), Amazonas",
+      place: "Cachoeira do Infernão (~8 deg 29'S, 60 deg 47'W), Amazonas",
       lat: -8.4833, lng: -60.7833,
       type: "camp",
       categories: ["camp", "historical"],
       phase: "River of Doubt",
-      summary: "On April 21 the party reaches the Infernão rapids below the Madeirinha confluence. Roosevelt says they obtained a larger, lighter boat at a house before the rapids and left two smaller dugouts there; the next morning they complete the portage. Roosevelt records the falls at 8°19'S, while Rondon's survey reports 8°29'27.4'S.",
+      summary: "On April 21 the party reaches the Infernão rapids below the Madeirinha confluence. Roosevelt says they obtained a larger, lighter boat at a house before the rapids and left two smaller dugouts there; the next morning they complete the portage. Roosevelt records the falls at 8 deg 19'S, while Rondon's survey reports 8 deg 29'27.4'S.",
       decision: "Use the existing portage path to get the remaining boats and loads around the cataract.",
       outcome: "The party passes the lower river's major obstacle and continues through the known rubber-settlement corridor toward the Aripuanã.",
       camp: "Infernão barracão and portage",
       transport: "Remaining Dugouts & Traded Batelão",
       healthStatus: "Roosevelt still ill; food and shelter are improving",
       healthLevel: "strained",
-      confidence: "Approximate mapped waterfall pin (~8°29'S, 60°47'W); Roosevelt's text and Rondon's survey differ on latitude",
+      confidence: "Approximate mapped waterfall pin (~8 deg 29'S, 60 deg 47'W); Roosevelt's text and Rondon's survey differ on latitude",
       image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Through_the_brazilian_wilderness_%281914%29_%2820140999333%29.jpg/500px-Through_the_brazilian_wilderness_%281914%29_%2820140999333%29.jpg",
       imageCaption: "Lower River of Doubt rapids & forest clearing (1914 book plate)",
       sources: ["roosevelt", "rondonReport"]
@@ -1391,7 +1399,7 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "24 Apr 1914",
       title: "Carapanã collecting locality",
-      place: "Carapanã Barracão (7°45'S, 60°34'W), Amazonas",
+      place: "Carapanã Barracão (7 deg 45'S, 60 deg 34'W), Amazonas",
       lat: -7.7500, lng: -60.5667,
       type: "historical",
       categories: ["camp", "historical"],
@@ -1434,13 +1442,13 @@ window.ATLAS_DATA = (() => {
       year: "1914",
       date: "26-27 Apr 1914",
       title: "Aripuanã confluence & commemorative plate",
-      place: "Rio Roosevelt-Aripuanã Confluence (7°34'31\"S, 60°40'33\"W)",
+      place: "Rio Roosevelt-Aripuanã Confluence (7 deg 34'31\"S, 60 deg 40'33\"W)",
       lat: -7.5753, lng: -60.6758,
       type: "political",
       categories: ["camp", "political", "historical", "sickness"],
       phase: "River of Doubt",
-      summary: "The party reaches the Aripuanã confluence on April 26 after about 58 days on the river. Roosevelt had earlier described Rondon formally naming the river at the Rio Kermit. Rondon's report records inaugurating a commemorative plate near the mouth on April 27. Roosevelt had lost about 55 lb (25 kg).",
-      decision: "Continue downstream to the relief steamer near São João; Rondon's report places the commemorative plate ceremony near the river mouth on April 27.",
+      summary: "On April 26, the canoe party reached the junction of the Castanho (Rio Roosevelt) and the upper Aripuanã, where Lieutenant Pyrineus was waiting. Rondon records a commemorative plate on April 27. The Aripuanã continued downstream to the Madeira; this pin is not the Madeira confluence.",
+      decision: "Continue down the Aripuanã toward São João and the steamer, then via the Madeira and Amazon to Manaus.",
       outcome: "The expedition connected the surveyed headwaters with the lower Aripuanã system. The mapping resolved the river's course for outside geographers; it does not mean the river or region was unknown to local and Indigenous communities. Simplicio and Paixão died; Julio disappeared and his fate remains unknown.",
       medicalNote: "TR lost ~25% of his body weight; his leg abscess still drained steadily.",
       politicalNote: "The April 27 plate ceremony recorded the name Rio Roosevelt at the lower river; Roosevelt's narrative places the formal naming ceremony earlier at Rio Kermit.",
@@ -1558,16 +1566,16 @@ window.ATLAS_DATA = (() => {
       type: "historical",
       categories: ["historical"],
       phase: "Amazon exit & London",
-      summary: "The illustrated edition of Through the Brazilian Wilderness was published in 1914. The Library of Congress catalog identifies the contemporary printed book and digitized illustrations; the exact publication day is not established here.",
+      summary: "The copyright page of the illustrated American edition states that it was published in October 1914. The exact publication day is not established.",
       decision: "Publish the participant narrative and expedition images for a general readership.",
       outcome: "The book became a major public account; its descriptions remain participant testimony and should be compared with Rondon's report and other records.",
-      confidence: "Publication year confirmed; exact day unverified",
-      dateConfidence: "publication-year-only",
+      confidence: "Publication month printed in the first edition; exact day unverified",
+      dateConfidence: "month-stated-in-first-edition",
       locationConfidence: "approximate_historical_region",
       locationMethod: "Publisher city locator, not a printing address",
       personIds: ["theodore-roosevelt"],
       sources: ["loc1914Edition","roosevelt"],
-      evidence: [{"sourceKey":"loc1914Edition","claim":"Catalog record identifies the 1914 illustrated edition and 516 digitized images","locator":"Library of Congress item record","status":"catalog inspected"}]
+      evidence: [{"sourceKey":"loc1914Edition","claim":"The copyright page states publication in October 1914","locator":"Library of Congress digitized first edition, image 8","status":"copyright page inspected"}]
     }),
     E({
       id: "rondon-expedition-report-1916",
@@ -1662,17 +1670,44 @@ window.ATLAS_DATA = (() => {
       confidence: "Exact institution & date (16 Jun 1914)",
       image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Royal_Geographical_Society%2C_Exhibition_Road.jpg/330px-Royal_Geographical_Society%2C_Exhibition_Road.jpg",
       imageCaption: "Royal Geographical Society, Kensington Gore, London",
-      sources: ["roosevelt", "rondonReport", "trcenter"],
+      sources: ["natureLondon1914", "roosevelt", "rondonReport", "trcenter"],
       dateConfidence: "RGS session record and Rondon's report",
       evidence: [{ sourceKey: "rondonReport", claim: "Rondon refers to Roosevelt's London lecture as occurring June 16, 1914", locator: "Lecture 2, printed pp. 139-140", status: "report text inspected" }]
     })
   ];
 
-  // Keep the playback chronology ordered by the earliest normalized date.
-  // Stable sorting preserves the narrative order for events sharing a date.
-  EVENTS.sort((a, b) => a.startDate.localeCompare(b.startDate));
+  // Use the center of an approximate month window as its ordering anchor so
+  // month-only dates do not jump ahead of exact dates earlier in that month.
+  function chronologySortKey(event) {
+    const start = event.startDate || "";
+    const qualifier = String(event.date || "").match(/\b(Early|Mid|Late)[ -]+/i)?.[1]?.toLowerCase();
+    if (start.length === 7 && qualifier) {
+      const anchorDay = { early: "05", mid: "15", late: "25" }[qualifier];
+      return `${start}-${anchorDay}`;
+    }
+    if (start.length === 7 && ["month", "month-range"].includes(event.datePrecision)) {
+      return `${start}-15`;
+    }
+    return start;
+  }
+
+  // Stable sorting preserves the narrative order for events sharing a date;
+  // exact dates come before approximate windows with the same ordering anchor.
+  EVENTS.sort((a, b) => {
+    const dateOrder = chronologySortKey(a).localeCompare(chronologySortKey(b));
+    if (dateOrder) return dateOrder;
+    return Number(a.datePrecision === "approximate-month") - Number(b.datePrecision === "approximate-month");
+  });
 
   // Schematic sea, rail, telegraph and river waypoints; individual pins carry their own confidence notes.
+  // These records stay in the timeline and on the map. Their approximate
+  // locations do not establish an independent movement of the main party.
+  const ROUTE_CONTEXT_EVENTS = new Set([
+    "two-replacement-dugouts-1914", // Canoe building near Rio Kermit; no separate fix.
+    "fever-camp-1914", // Approximate camp, not an independent survey waypoint.
+    "julio-last-seen-1914", // A sighting/search, not a return by the main party.
+    "roosevelt-abscess-drainage-1914" // Regional locator; operation site unknown.
+  ]);
   const ROUTE_VIA = {
     "bull-moose-1912": [[42.2, -76.5], [41.7, -83.5]],
     "milwaukee-1912": [[42.4, -87.8]],
@@ -1689,16 +1724,17 @@ window.ATLAS_DATA = (() => {
     "santiago-1913": [[-32.83, -70.15]],
     "bariloche-1913": [[-36.8, -71.8], [-39.8, -71.5]],
     "asuncion-1913": [[-38.7, -62.3], [-34.60, -58.38], [-31.39, -58.02], [-27.37, -55.90]],
-    "corumba-1913": [[-24.45, -57.20], [-23.40, -57.45], [-22.10, -57.94], [-20.72, -57.88], [-19.85, -57.78]],
+    // The Dec 12 Apa rendezvous is now a separate stop, so start this leg
+    // north of Asunción instead of replaying the old Asunción-to-Corumbá path.
+    "corumba-1913": [[-22.10, -57.94], [-20.72, -57.88], [-19.85, -57.78]],
     "descalvados-1913": [[-17.8, -57.45]],
     "caceres-1914": [[-16.35, -57.72]],
     "tapirapoa-1914": [[-15.45, -57.68]],
     "utiariti-1914": [[-13.9, -58.02]],
     "juruena-1914": [[-12.92, -58.62]],
     "campos-novos-1914": [],
-    "passo-da-duvida-1914": [[-12.35, -60.20]],
-    "navaite-1914": [[-12.22, -60.16]],
-    "simplicio-1914": [[-11.50, -60.33]],
+    // Keep the embarkation-to-first-rapids leg direct; the old inferred vias
+    // lay south of the northbound route and made it look like a return trip.
     "cardozo-bandeira-1914": [[-10.9667, -60.4000]],
     "tr-leg-injury-1914": [],
     "fever-camp-1914": [],
@@ -1786,7 +1822,7 @@ window.ATLAS_DATA = (() => {
     { lat: -9.8, lng: -69.5, text: "TERRITÓRIO DO ACRE (1903 TREATY)", cls: "historic-state-label" },
     { lat: -14.0, lng: -49.0, text: "GOYAZ (1914)", cls: "historic-state-label" },
     { lat: -21.8, lng: -60.8, text: "GRAN CHACO (DISPUTED 1914)", cls: "historic-polity-label" },
-    { lat: -10.2, lng: -60.45, text: "COURSE TO MADEIRA UNCONFIRMED BEFORE 1914", cls: "historic-uncharted-label" }
+    { lat: -10.2, lng: -60.45, text: "LOWER COURSE NOT ESTABLISHED ON EXPEDITION MAPS BEFORE 1914", cls: "historic-uncharted-label" }
   ];
 
   // Authentic Amazon & Paraguay river hydrology threads for 1914 expedition backdrop
@@ -2367,6 +2403,7 @@ window.ATLAS_DATA = (() => {
     PHASE_COLORS,
     EVENTS,
     ROUTE_VIA,
+    ROUTE_CONTEXT_EVENTS,
     AUXILIARY_BRANCHES,
     HISTORIC_COUNTRY_LABELS,
     HISTORIC_LABELS,
