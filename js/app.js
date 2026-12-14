@@ -11,6 +11,7 @@
     TYPE_META,
     PHASE_COLORS,
     EVENTS,
+    CANOE_LOG,
     ROUTE_VIA,
     AUXILIARY_BRANCHES,
     HISTORIC_COUNTRY_LABELS,
@@ -36,7 +37,7 @@
   const PLAY_SVG = '<svg aria-hidden="true" viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg>';
   const PAUSE_SVG = '<svg aria-hidden="true" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>';
 
-  let currentIndex = 0;
+  let currentIndex = Math.max(0, EVENTS.findIndex(event => !event.supplemental));
   let playing = false;
   let playTimer = null;
   let animationFrame = null;
@@ -45,7 +46,8 @@
   let detailsDismissed = false;
   let activeTypes = new Set(Object.keys(TYPE_META));
   let showCamps = true;
-  let showAuxBranches = true;
+  let showExtraContext = false;
+  let showAuxBranches = false;
   let showHistoricBorders = true;
   let markers = [];
   let landmarkMarkers = [];
@@ -174,24 +176,37 @@
 
   // Route segments & animation geometry
   const eventCoords = EVENTS.map(e => [e.lat, e.lng]);
-  const routeSegments = EVENTS.map((event, index) =>
-    index === 0
-      ? [eventCoords[0]]
-      : [eventCoords[index - 1], ...(ROUTE_VIA[event.title] || []), eventCoords[index]]
-  );
+  let routeIndices = [];
+  let routeSegments = [];
+  let routeCoords = [];
 
   function flattenRoute(segments) {
     return segments.flatMap((seg, i) => (i === 0 ? seg : seg.slice(1)));
   }
+  function rebuildRouteSegments() {
+    routeIndices = EVENTS.map((event, index) => index)
+      .filter(index => showExtraContext || !EVENTS[index].supplemental);
+    routeSegments = EVENTS.map((_, index) => [eventCoords[index]]);
+    let previousIndex = null;
+    routeIndices.forEach(index => {
+      const event = EVENTS[index];
+      routeSegments[index] = previousIndex === null
+        ? [eventCoords[index]]
+        : [eventCoords[previousIndex], ...(ROUTE_VIA[event.id] || []), eventCoords[index]];
+      previousIndex = index;
+    });
+    routeCoords = flattenRoute(routeIndices.map(index => routeSegments[index]));
+  }
   function routeThrough(idx) {
-    return flattenRoute(routeSegments.slice(0, idx + 1));
+    return flattenRoute(routeIndices.filter(index => index <= idx).map(index => routeSegments[index]));
   }
   function routeFrom(idx) {
-    const future = flattenRoute(routeSegments.slice(idx + 1));
+    const futureIndices = routeIndices.filter(index => index > idx);
+    const future = flattenRoute(futureIndices.map(index => routeSegments[index]));
     return future.length ? [eventCoords[idx], ...future.slice(1)] : [eventCoords[idx]];
   }
 
-  const routeCoords = flattenRoute(routeSegments);
+  rebuildRouteSegments();
   const routeGeometry = { smoothFactor: 0, lineCap: "round", lineJoin: "round", interactive: false };
   const routeBase = L.polyline(routeCoords, {
     ...routeGeometry,
@@ -200,7 +215,7 @@
     weight: 2.4,
     className: "route-base"
   }).addTo(map);
-  const routeFuture = L.polyline(routeFrom(0), {
+  const routeFuture = L.polyline(routeFrom(currentIndex), {
     ...routeGeometry,
     color: "#5b4426",
     opacity: 0.56,
@@ -208,7 +223,7 @@
     dashArray: "1 9",
     className: "route-future explorer-dots-future"
   }).addTo(map);
-  const routePast = L.polyline(routeThrough(0), {
+  const routePast = L.polyline(routeThrough(currentIndex), {
     ...routeGeometry,
     color: "#c83b2b",
     opacity: 0.96,
@@ -218,7 +233,8 @@
   }).addTo(map);
 
   // Auxiliary branches (Fiala/Laurindo Papagaio-Tapajós & Miller/Amílcar Gy-Paraná)
-  const auxBranchGroup = L.layerGroup().addTo(map);
+  const auxBranchGroup = L.layerGroup();
+  if (showAuxBranches) auxBranchGroup.addTo(map);
   AUXILIARY_BRANCHES.forEach(branch => {
     L.polyline(branch.points, {
       smoothFactor: 0,
@@ -268,7 +284,7 @@
     markers.push(marker);
   });
 
-  const routeDotMarker = L.marker(routeCoords[0], {
+  const routeDotMarker = L.marker(eventCoords[currentIndex], {
     icon: L.divIcon({
       className: "route-dot-marker",
       html: '<div class="route-dot"></div>',
@@ -294,6 +310,8 @@
   // DOM elements
   const els = {
     eventList: document.querySelector("#eventList"),
+    eventCount: document.querySelector("#eventCount"),
+    distanceEstimate: document.querySelector("#distanceEstimate"),
     eventCard: document.querySelector("#eventCard"),
     cardKicker: document.querySelector("#cardKicker"),
     cardTitle: document.querySelector("#cardTitle"),
@@ -317,6 +335,7 @@
     searchShell: document.querySelector("#searchShell"),
     searchResults: document.querySelector("#searchResults"),
     camps: document.querySelector("#campsToggle"),
+    extraContext: document.querySelector("#extraContextToggle"),
     auxToggle: document.querySelector("#auxRouteToggle"),
     historicBordersToggle: document.querySelector("#historicBordersToggle"),
     filters: document.querySelector("#typeFilters"),
@@ -659,11 +678,20 @@
     const x = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLng / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(x));
   }
-  const schematicKm = routeCoords.slice(1).reduce((sum, p, i) => sum + haversine(routeCoords[i], p), 0);
-  document.querySelector("#eventCount").textContent = EVENTS.length;
-  const distEl = document.querySelector("#distanceEstimate");
-  if (distEl) distEl.textContent = `${Math.round(schematicKm / 1000)}k`;
-  els.range.max = EVENTS.length - 1;
+  function timelineIndices() {
+    return EVENTS.map((event, index) => index)
+      .filter(index => showExtraContext || !EVENTS[index].supplemental);
+  }
+
+  function syncTimelineRange() {
+    const indices = timelineIndices();
+    const position = indices.indexOf(currentIndex);
+    els.range.max = Math.max(0, indices.length - 1);
+    els.range.value = Math.max(0, position);
+    els.eventCount.textContent = indices.length;
+    const schematicKm = routeCoords.slice(1).reduce((sum, point, index) => sum + haversine(routeCoords[index], point), 0);
+    els.distanceEstimate.textContent = `${Math.round(schematicKm / 1000)}k`;
+  }
 
   // Utilities & Search
   function escapeHTML(value) {
@@ -746,7 +774,7 @@
       .filter(r => r.score >= 0).sort((a, b) => b.score - a.score || a.landmark.name.localeCompare(b.landmark.name)).slice(0, 7);
 
     if (!people.length && !episodes.length && !landmarks.length) {
-      els.searchResults.innerHTML = `<p class="search-result-empty">No people, episodes, or sites match <b>"${escapeHTML(query)}"</b>.</p>`;
+      els.searchResults.innerHTML = `<p class="search-result-empty">No people, events, or sites match <b>"${escapeHTML(query)}"</b>.</p>`;
     } else {
       const peopleHtml = people.length
         ? `<section class="search-result-section" aria-label="People">
@@ -759,8 +787,8 @@
           </section>`
         : "";
       const episodesHtml = episodes.length
-        ? `<section class="search-result-section" aria-label="Expedition episodes">
-            <div class="search-result-heading"><span>Expedition episodes</span><strong>${episodes.length}</strong></div>
+        ? `<section class="search-result-section" aria-label="Expedition events">
+            <div class="search-result-heading"><span>Expedition events</span><strong>${episodes.length}</strong></div>
             ${episodes.map(({ event, index }, i) => `<button type="button" class="search-result" id="search-event-${i}" role="option" aria-selected="false" data-event-index="${index}">
               <span class="search-result-icon event" style="--result-color:${TYPE_META[event.type].color}" aria-hidden="true">${TYPE_META[event.type].icon}</span>
               <span class="search-result-copy"><strong>${escapeHTML(event.title)}</strong><small>${escapeHTML(event.place)}</small></span>
@@ -790,8 +818,8 @@
   function openPersonProfile(personId) {
     const person = PEOPLE.find(p => p.id === personId);
     if (!person) return;
-    const episodes = person.eventTitles
-      .map(title => ({ event: EVENTS.find(ev => ev.title === title), title }))
+    const episodes = (person.eventIds || [])
+      .map(id => ({ event: EVENTS.find(ev => ev.id === id), id }))
       .filter(item => item.event);
 
     els.personMonogram.textContent = personInitials(person.name);
@@ -832,6 +860,7 @@
   function revealEventFromSearch(index) {
     const event = EVENTS[index];
     if (!event) return;
+    if (event.supplemental && !showExtraContext) updateExtraContext(true);
     if (!activeTypes.has(event.type)) {
       activeTypes.add(event.type);
       const btn = els.filters.querySelector(`[data-type="${event.type}"]`);
@@ -885,14 +914,14 @@
 
   function isVisible(event) {
     const matchesAnyActiveCategory = event.categories.some(cat => activeTypes.has(cat));
-    return matchesAnyActiveCategory && (showCamps || event.type !== "camp");
+    return matchesAnyActiveCategory && (showCamps || event.type !== "camp") && (showExtraContext || !event.supplemental);
   }
 
   function renderTimeline() {
     let lastYear = null;
     const visible = EVENTS.map((event, index) => ({ event, index })).filter(x => isVisible(x.event));
     if (!visible.length) {
-      els.eventList.innerHTML = '<p class="no-results">No episodes match these filters.</p>';
+      els.eventList.innerHTML = '<p class="no-results">No events match these filters.</p>';
       return;
     }
 
@@ -921,6 +950,24 @@
     });
   }
 
+  function updateExtraContext(show) {
+    showExtraContext = Boolean(show);
+    els.extraContext.checked = showExtraContext;
+    if (!showExtraContext && EVENTS[currentIndex]?.supplemental) {
+      const coreIndices = timelineIndices();
+      currentIndex = coreIndices.reduce((nearest, index) =>
+        Math.abs(index - currentIndex) < Math.abs(nearest - currentIndex) ? index : nearest,
+      coreIndices[0]);
+    }
+    rebuildRouteSegments();
+    routeBase.setLatLngs(routeCoords);
+    syncTimelineRange();
+    renderTimeline();
+    applyFilters();
+    routePast.setLatLngs(routeThrough(currentIndex));
+    routeFuture.setLatLngs(routeFrom(currentIndex));
+  }
+
   // Local Marker Effects (Zero screen-edge blue/red overlays)
   function triggerSpecialEffects(event, index) {
     clearTimeout(specialEffectTimer);
@@ -936,7 +983,7 @@
       tip.style.visibility = close ? "hidden" : "";
     });
 
-    if (RAPID_EVENTS.includes(event.title)) {
+    if (RAPID_EVENTS.includes(event.id)) {
       const rapidIcon = L.divIcon({
         className: "rapids-effect",
         html: '<div class="rapids-ring"></div>',
@@ -946,7 +993,7 @@
       L.marker([event.lat, event.lng], { icon: rapidIcon, interactive: false, zIndexOffset: 200 }).addTo(effectsLayer);
     }
 
-    if (FEVER_EVENTS.includes(event.title)) {
+    if (FEVER_EVENTS.includes(event.id)) {
       const feverIcon = L.divIcon({
         className: "fever-effect",
         html: '<div class="fever-pulse">+</div>',
@@ -956,7 +1003,7 @@
       L.marker([event.lat, event.lng], { icon: feverIcon, interactive: false, zIndexOffset: 205 }).addTo(effectsLayer);
     }
 
-    if (DEATH_EVENTS.includes(event.title)) {
+    if (DEATH_EVENTS.includes(event.id)) {
       const deathIcon = L.divIcon({
         className: "death-effect",
         html: '<div class="tombstone"><svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34"><path d="M12 3v18M7 9h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>',
@@ -971,7 +1018,7 @@
       }, 3000);
     }
 
-    const proclamation = RENAMING_EVENTS[event.title];
+    const proclamation = RENAMING_EVENTS[event.id];
     if (proclamation) {
       const flagIcon = L.divIcon({
         className: "foundation-effect-marker",
@@ -989,18 +1036,22 @@
       L.marker([event.lat, event.lng], { icon: flagIcon, interactive: false, zIndexOffset: 220 }).addTo(effectsLayer);
     }
 
-    const prevEvent = index > 0 ? EVENTS[index - 1] : null;
-    const isSailing = SAIL_EVENTS.includes(event.title) || (prevEvent && SAIL_EVENTS.includes(prevEvent.title));
+    const previousIndex = timelineIndices().filter(candidate => candidate < index).at(-1);
+    const prevEvent = previousIndex === undefined ? null : EVENTS[previousIndex];
+    const isSailing = SAIL_EVENTS.includes(event.id) || (prevEvent && SAIL_EVENTS.includes(prevEvent.id));
     updateRouteDotIcon(isSailing);
   }
 
   function selectEvent(index, pan = false, fromAnimation = false, revealDetails = false) {
     index = Math.max(0, Math.min(EVENTS.length - 1, index));
+    if (EVENTS[index].supplemental && !showExtraContext) updateExtraContext(true);
     if (!fromAnimation && playing) stopPlayback();
     currentIndex = index;
     const event = EVENTS[index];
 
-    els.range.value = index;
+    syncTimelineRange();
+    const availableIndices = timelineIndices();
+    els.range.value = Math.max(0, availableIndices.indexOf(index));
     els.playbackDate.textContent = event.date;
     els.playbackTitle.textContent = event.title;
     els.cardKicker.textContent = `${event.phase} | ${event.date}`;
@@ -1010,7 +1061,9 @@
     const categoryBadges = event.categories
       .map(cat => `<span class="card-tag" style="border-color:${TYPE_META[cat].color};color:${TYPE_META[cat].color}">${escapeHTML(TYPE_META[cat].label)}</span>`)
       .join("");
-    const sourceBadges = event.sources.map(k => `<span class="card-tag">${escapeHTML(k)}</span>`).join("");
+    const sourceBadges = event.sources.length
+      ? `<span class="card-tag">${event.sources.length} linked source${event.sources.length === 1 ? "" : "s"}</span>`
+      : '<span class="card-tag">Sources not linked</span>';
     els.cardTags.innerHTML = categoryBadges + sourceBadges;
 
     if (event.image) {
@@ -1037,8 +1090,9 @@
     }
     els.decisionGrid.innerHTML = gridHtml;
 
-    els.confidenceNote.textContent = `Evidence note: ${event.confidence}. Health: ${event.healthStatus}.`;
-    els.eventPosition.textContent = `${index + 1} / ${EVENTS.length}`;
+    els.confidenceNote.textContent = `Date: ${event.datePrecision} (${event.dateConfidence}). Location: ${event.geo.confidence}. ${event.confidence}`;
+    renderEventEvidence(event);
+    els.eventPosition.textContent = `${availableIndices.indexOf(index) + 1} / ${availableIndices.length}`;
 
     els.telemetryPhase.textContent = event.phase;
     els.telemetryHealth.textContent = event.healthStatus;
@@ -1046,7 +1100,7 @@
     els.telemetryTransport.textContent = event.transport;
 
     if (revealDetails) detailsDismissed = false;
-    els.eventCard.classList.toggle("is-empty", detailsDismissed);
+      els.eventCard.classList.toggle("is-empty", detailsDismissed);
     els.eventCard.setAttribute("aria-hidden", String(detailsDismissed));
     els.eventCard.style.borderTopColor = PHASE_COLORS[event.phase] || "#3ba176";
 
@@ -1101,20 +1155,19 @@
     return { position: L.latLng(leg[leg.length - 1]), visited, remaining: [] };
   }
 
-  function setAnimatedRoutePosition(startIndex, progress) {
-    const leg = routeSegments[startIndex + 1];
+  function setAnimatedRoutePosition(startIndex, endIndex, progress) {
+    const leg = routeSegments[endIndex];
     const rp = pointAlongLeg(leg, progress);
     const past = [...routeThrough(startIndex), ...rp.visited.slice(1), rp.position];
-    const future = [rp.position, ...rp.remaining, ...routeFrom(startIndex + 1).slice(1)];
+    const future = [rp.position, ...rp.remaining, ...routeFrom(endIndex).slice(1)];
     routeDotMarker.setLatLng(rp.position);
     routePast.setLatLngs(past);
     routeFuture.setLatLngs(future);
   }
 
-  function snapToSegment(startIndex) {
+  function snapToSegment(endIndex) {
     if (!followRoute) return;
-    const endIndex = Math.min(startIndex + 1, EVENTS.length - 1);
-    if (endIndex === startIndex) return;
+    if (endIndex < 0 || !routeSegments[endIndex]) return;
     const bounds = L.latLngBounds(routeSegments[endIndex]);
     const compact = map.getSize().x <= 900 && map.getZoom() < 6;
     if (!map.getBounds().contains(bounds) || compact) {
@@ -1124,9 +1177,9 @@
 
   function animateStep() {
     if (!playing) return;
-    if (currentIndex >= EVENTS.length - 1) { stopPlayback(); return; }
+    const endIndex = timelineIndices().find(index => index > currentIndex);
+    if (endIndex === undefined) { stopPlayback(); return; }
     const startIndex = currentIndex;
-    const endIndex = currentIndex + 1;
     const duration = Number(els.speed.value);
     const moveDuration = duration * 0.74;
     const started = performance.now();
@@ -1136,16 +1189,17 @@
       if (!playing || currentIndex !== startIndex) return;
       const t = Math.min(1, (now - started) / moveDuration);
       const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      setAnimatedRoutePosition(startIndex, eased);
+      setAnimatedRoutePosition(startIndex, endIndex, eased);
       if (t < 1) {
         animationFrame = requestAnimationFrame(frame);
       } else {
         animationFrame = null;
         selectEvent(endIndex, false, true);
-        if (endIndex === EVENTS.length - 1) stopPlayback();
+        const nextIndex = timelineIndices().find(index => index > endIndex);
+        if (nextIndex === undefined) stopPlayback();
         else {
-          snapToSegment(endIndex);
-          const extraPause = RENAMING_EVENTS[EVENTS[endIndex].title] ? PROCLAMATION_ANIMATION_MS : 0;
+          snapToSegment(nextIndex);
+          const extraPause = RENAMING_EVENTS[EVENTS[endIndex].id] ? PROCLAMATION_ANIMATION_MS : 0;
           playTimer = setTimeout(animateStep, Math.max(duration - moveDuration, extraPause));
         }
       }
@@ -1154,13 +1208,15 @@
   }
 
   function startPlayback() {
-    if (currentIndex >= EVENTS.length - 1) selectEvent(0, true);
+    const availableIndices = timelineIndices();
+    if (currentIndex >= availableIndices.at(-1)) selectEvent(availableIndices[0], true);
     playing = true;
     els.playIcon.innerHTML = PAUSE_SVG;
     els.playButton.setAttribute("aria-label", "Pause timeline");
     els.eventCard.classList.add("is-playing");
     map.getContainer().classList.add("route-playing");
-    snapToSegment(currentIndex);
+    const nextIndex = availableIndices.find(index => index > currentIndex);
+    if (nextIndex !== undefined) snapToSegment(nextIndex);
     animateStep();
   }
 
@@ -1183,8 +1239,61 @@
   // Sources dialog
   function buildSources() {
     document.querySelector("#sourceList").innerHTML = Object.values(SOURCES)
-      .map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${escapeHTML(s.label)}</a></li>`)
+      .map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${escapeHTML(s.label)}</a><small>${escapeHTML(s.classification || "Source")}${s.author ? ` · ${escapeHTML(s.author)}` : ""}${s.publicationDate ? ` · ${escapeHTML(s.publicationDate)}` : ""}<br>${escapeHTML(s.verification || "Link recorded; claim-specific passage not yet audited")}${s.locator ? ` · ${escapeHTML(s.locator)}` : ""}</small></li>`)
       .join("");
+  }
+
+  function buildCanoeLog() {
+    const list = document.querySelector("#canoeLogList");
+    const roster = document.querySelector("#canoeRosterList");
+    if (!list || !roster) return;
+    list.innerHTML = CANOE_LOG.map(item => {
+      const event = EVENTS.find(candidate => candidate.id === item.eventId);
+      const source = SOURCES[item.sourceKey];
+      if (!event) return "";
+      const count = item.countSnapshot === undefined ? "Count not stated" : `${item.countSnapshot} canoes reported`;
+      return `<li><button type="button" class="canoe-log-event" data-canoe-event="${escapeHTML(event.id)}"><strong>${escapeHTML(item.date)} · ${escapeHTML(item.title)}</strong><small>${escapeHTML(count)} · ${escapeHTML(item.countNote || "")}</small></button><p>${escapeHTML(item.detail)}</p><small>${source ? `<a href="${source.url}" target="_blank" rel="noopener">${escapeHTML(source.label)}</a>` : "Source not linked"} · ${escapeHTML(item.locator || "Locator not recorded")}</small></li>`;
+    }).join("");
+    roster.innerHTML = PEOPLE.map(person => `<button type="button" data-canoe-person="${escapeHTML(person.id)}"><strong>${escapeHTML(person.name)}</strong><small>${escapeHTML(person.role)}</small></button>`).join("");
+    list.querySelectorAll("[data-canoe-event]").forEach(button => button.addEventListener("click", () => {
+      const index = EVENTS.findIndex(event => event.id === button.dataset.canoeEvent);
+      document.querySelector("#canoeDialog").close();
+      if (index >= 0) revealEventFromSearch(index);
+    }));
+    roster.querySelectorAll("[data-canoe-person]").forEach(button => button.addEventListener("click", () => {
+      document.querySelector("#canoeDialog").close();
+      openPersonProfile(button.dataset.canoePerson);
+    }));
+  }
+
+  function renderEventEvidence(event) {
+    const box = document.querySelector("#eventEvidence");
+    if (!box) return;
+    const sourceLinks = (event.sources || []).map(key => {
+      const source = SOURCES[key];
+      if (!source) return "";
+      const quality = source.verification || "Link recorded; claim-specific passage not yet audited";
+      return `<li><a href="${source.url}" target="_blank" rel="noopener">${escapeHTML(source.label)}</a><small>${escapeHTML(quality)}</small></li>`;
+    }).join("");
+    const claims = (event.evidence || []).map(item => {
+      const source = SOURCES[item.sourceKey];
+      const link = source ? `<a href="${source.url}" target="_blank" rel="noopener">${escapeHTML(source.label)}</a>` : escapeHTML(item.sourceKey || "Unlinked source");
+      const quote = item.quote ? `<blockquote>“${escapeHTML(item.quote)}”</blockquote>` : "";
+      return `<li>${link}${item.locator ? ` <span class="evidence-locator">${escapeHTML(item.locator)}</span>` : ""}<p>${escapeHTML(item.claim || "")}</p>${quote}<small>${escapeHTML(item.status || "Source recorded")}</small></li>`;
+    }).join("");
+    const alternatives = (event.alternativeDates || []).length
+      ? `<p><b>Alternative dates:</b> ${event.alternativeDates.map(escapeHTML).join(" · ")}</p>` : "";
+    const geo = event.geo || {};
+    const coords = Number.isFinite(geo.lat) && Number.isFinite(geo.lng)
+      ? `<p><b>Mapped position:</b> ${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)} (WGS84 display)</p>`
+      : "<p><b>Mapped position:</b> no coordinates recorded</p>";
+    const original = geo.originalObservation
+      ? `<p><b>Reported coordinates:</b> ${escapeHTML(JSON.stringify(geo.originalObservation))}${geo.originalReferenceSystem ? ` · ${escapeHTML(geo.originalReferenceSystem)}` : ""}</p>` : "";
+    const linkedPeople = PEOPLE.filter(person => (person.eventIds || []).includes(event.id));
+    const people = linkedPeople.length
+      ? `<div class="evidence-people"><b>People linked to this event:</b> ${linkedPeople.map(p => `<button type="button" data-evidence-person="${escapeHTML(p.id)}">${escapeHTML(p.name)}</button>`).join(" ")}</div>` : "";
+    box.innerHTML = `<h3>Source &amp; location record</h3><p><b>Date precision:</b> ${escapeHTML(event.datePrecision)} · <b>assessment:</b> ${escapeHTML(event.dateConfidence)}.</p>${alternatives}<p><b>Location assessment:</b> ${escapeHTML(geo.confidence || "unassessed")} · ${escapeHTML(geo.method || "Method not recorded")}</p>${coords}${original}${people}${claims ? `<h4>Claim notes</h4><ol>${claims}</ol>` : ""}${sourceLinks ? `<h4>Linked sources</h4><ul>${sourceLinks}</ul>` : "<p>No event-level sources have been linked.</p>"}`;
+    box.querySelectorAll("[data-evidence-person]").forEach(button => button.addEventListener("click", () => openPersonProfile(button.dataset.evidencePerson)));
   }
 
   function fitCampaignBounds() {
@@ -1242,7 +1351,11 @@
 
   // Event bindings
   els.playButton.addEventListener("click", () => (playing ? stopPlayback() : startPlayback()));
-  els.range.addEventListener("input", ev => { stopPlayback(); selectEvent(Number(ev.target.value), true); });
+  els.range.addEventListener("input", ev => {
+    stopPlayback();
+    const index = timelineIndices()[Number(ev.target.value)];
+    if (index !== undefined) selectEvent(index, true);
+  });
   els.search.addEventListener("input", renderSearchResults);
   els.search.addEventListener("focus", renderSearchResults);
   els.search.addEventListener("keydown", ev => {
@@ -1284,6 +1397,10 @@
     renderTimeline();
     applyFilters();
   });
+  els.extraContext.addEventListener("change", ev => {
+    updateExtraContext(ev.target.checked);
+    selectEvent(currentIndex, false, false, false);
+  });
   els.auxToggle.addEventListener("change", ev => {
     showAuxBranches = ev.target.checked;
     if (showAuxBranches && !map.hasLayer(auxBranchGroup)) auxBranchGroup.addTo(map);
@@ -1300,8 +1417,15 @@
     els.followButton.setAttribute("aria-pressed", String(followRoute));
   });
 
-  document.querySelector("#prevEvent").addEventListener("click", () => { stopPlayback(); selectEvent(currentIndex - 1, true, false, true); });
-  document.querySelector("#nextEvent").addEventListener("click", () => { stopPlayback(); selectEvent(currentIndex + 1, true, false, true); });
+  function stepTimeline(direction) {
+    const indices = timelineIndices();
+    const position = Math.max(0, indices.indexOf(currentIndex));
+    const target = indices[Math.max(0, Math.min(indices.length - 1, position + direction))];
+    stopPlayback();
+    if (target !== undefined) selectEvent(target, true, false, true);
+  }
+  document.querySelector("#prevEvent").addEventListener("click", () => stepTimeline(-1));
+  document.querySelector("#nextEvent").addEventListener("click", () => stepTimeline(1));
   document.querySelector("#riverJumpButton").addEventListener("click", focusRiverOfDoubt);
   document.querySelector("#focusAmazonBtn").addEventListener("click", focusRiverOfDoubt);
   document.querySelector("#latestButton").addEventListener("click", () => selectEvent(EVENTS.length - 1, true, false, true));
@@ -1347,6 +1471,7 @@
   document.querySelector("#importRegionColors").addEventListener("click", () => els.regionColorFile.click());
   els.regionColorFile.addEventListener("change", ev => importRegionColorFile(ev.target.files?.[0]));
   document.querySelector("#sourcesButton").addEventListener("click", () => document.querySelector("#sourcesDialog").showModal());
+  document.querySelector("#canoeLogButton").addEventListener("click", () => document.querySelector("#canoeDialog").showModal());
   document.querySelector("#aboutButton").addEventListener("click", () => document.querySelector("#aboutDialog").showModal());
 
   // Lightbox enlargement for Event Card, Person Portrait, and Landmark Popup photos
@@ -1391,13 +1516,14 @@
     if (ev.key === "/") { ev.preventDefault(); els.search.focus(); }
     if (ev.key.toLowerCase() === "b") setSidebarCollapsed(!els.workspace.classList.contains("sidebar-collapsed"));
     if (ev.code === "Space") { ev.preventDefault(); playing ? stopPlayback() : startPlayback(); }
-    if (ev.code === "ArrowRight") { stopPlayback(); selectEvent(currentIndex + 1, true); }
-    if (ev.code === "ArrowLeft") { stopPlayback(); selectEvent(currentIndex - 1, true); }
+    if (ev.code === "ArrowRight") stepTimeline(1);
+    if (ev.code === "ArrowLeft") stepTimeline(-1);
   });
 
   // Boot
   buildFilters();
   buildSources();
+  buildCanoeLog();
   buildRegions();
   buildLandmarks();
   loadRegionColors();
@@ -1406,10 +1532,12 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const startEventParam = urlParams.get("event");
-  const startIdx = startEventParam ? Math.max(0, EVENTS.findIndex(ev => ev.id === startEventParam)) : 0;
+  const defaultStartIndex = Math.max(0, EVENTS.findIndex(event => !event.supplemental));
+  const requestedIndex = startEventParam ? EVENTS.findIndex(ev => ev.id === startEventParam) : -1;
+  const startIdx = requestedIndex >= 0 ? requestedIndex : defaultStartIndex;
   selectEvent(startIdx, startIdx > 0, false, true);
 
-  if (startIdx === 0) {
+  if (!startEventParam) {
     requestAnimationFrame(() => fitCampaignBounds());
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(fitCampaignBounds);

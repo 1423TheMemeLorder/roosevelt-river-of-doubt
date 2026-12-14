@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Roosevelt - The River of Doubt" />
   <meta property="og:title" content="Roosevelt - The River of Doubt (1902-1914) - Animated Expedition Atlas" />
-  <meta property="og:description" content="Explore 45 chronological episodes from Theodore Roosevelt's pre-trip history through the Roosevelt-Rondon expedition, with source notes and approximate 1914 political outlines." />
+  <meta property="og:description" content="Explore a source-aware historical atlas of the Roosevelt-Rondon expedition, with event records, date and location confidence, and a canoe chronology." />
   <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/River-doubt-team.jpg/500px-River-doubt-team.jpg" />
   <meta property="og:image:alt" content="Members of the 1913-1914 Roosevelt-Rondon Scientific Expedition including Theodore Roosevelt, Kermit Roosevelt, and Colonel Cândido Rondon" />
   <meta property="og:locale" content="en_US" />
@@ -67,6 +67,7 @@
 
         <div class="header-actions">
           <button class="quiet-button" id="focusAmazonBtn" title="Zoom to the River of Doubt corridor">Rio Roosevelt</button>
+          <button class="quiet-button" id="canoeLogButton" aria-controls="canoeDialog">Canoes &amp; people</button>
           <button class="quiet-button" id="sourcesButton" aria-controls="sourcesDialog">Sources</button>
           <button class="icon-button" id="aboutButton" aria-label="Open map guide">?</button>
         </div>
@@ -76,8 +77,10 @@
         <div class="command-label">Events</div>
         <div class="filter-row" id="typeFilters" aria-label="Filter event types"></div>
         <div class="command-divider" aria-hidden="true"></div>
+        <label class="layer-chip extra-context-chip" title="Show background events before the expedition and later context"><input type="checkbox" id="extraContextToggle" /><span>Extra context</span></label>
+        <div class="command-divider" aria-hidden="true"></div>
         <label class="layer-chip"><input type="checkbox" id="campsToggle" checked /><span>Camps &amp; rapids</span></label>
-        <label class="layer-chip"><input type="checkbox" id="auxRouteToggle" checked /><span>Fiala &amp; Miller branches</span></label>
+        <label class="layer-chip"><input type="checkbox" id="auxRouteToggle" /><span>Fiala &amp; Miller branches</span></label>
         <label class="layer-chip"><input type="checkbox" id="historicBordersToggle" checked /><span>1914 outlines (approx.)</span></label>
         <button class="layer-chip command-button" id="regionsButton" aria-controls="regionPanel" aria-expanded="false"><span>Highlight zones</span></button>
       </div>
@@ -96,7 +99,7 @@
             <h2>Expedition log</h2>
           </div>
           <div class="sidebar-meta">
-            <strong id="eventCount">0</strong> episodes, <span id="distanceEstimate">0k</span> km
+            <strong id="eventCount">0</strong> events, <span id="distanceEstimate">0k</span> km
           </div>
         </div>
         <div class="timeline-heading">
@@ -193,6 +196,7 @@
           <p id="cardSummary">Press play to follow Roosevelt and Rondon's expedition and review the historical sources and location notes.</p>
           <dl class="decision-grid" id="decisionGrid"></dl>
           <div class="confidence-note" id="confidenceNote"></div>
+          <section class="event-evidence" id="eventEvidence" aria-live="polite"></section>
           <div class="card-nav">
             <button id="prevEvent" class="nav-button" aria-label="Previous event">&lt; Previous</button>
             <span id="eventPosition">- / -</span>
@@ -236,6 +240,19 @@
     </main>
   </div>
 
+  <dialog id="canoeDialog" class="info-dialog canoe-dialog" aria-labelledby="canoeDialogTitle">
+    <form method="dialog"><button class="dialog-close" aria-label="Close canoe and people tracker">&times;</button></form>
+    <div class="dialog-eyebrow">RIVER PARTY TRACKER</div>
+    <h2 id="canoeDialogTitle">Canoes &amp; people</h2>
+    <p>Source-backed canoe milestones. Counts appear only where an account gives a count; intermediate totals are not inferred into a continuous tally.</p>
+    <p class="canoe-caveat">Rondon reports seven canoes at launch and four remaining on April 6. Roosevelt's and Rondon's intermediate canoe narratives do not reconcile cleanly.</p>
+    <ol id="canoeLogList" class="canoe-log-list"></ol>
+    <section class="canoe-roster" aria-labelledby="canoeRosterTitle">
+      <h3 id="canoeRosterTitle">People in the atlas</h3>
+      <div id="canoeRosterList" class="canoe-roster-list"></div>
+    </section>
+  </dialog>
+
   <dialog id="sourcesDialog" class="info-dialog">
     <form method="dialog"><button class="dialog-close" aria-label="Close">&times;</button></form>
     <div class="dialog-eyebrow">READING THE EVIDENCE</div>
@@ -263,9 +280,10 @@
     <h2>How to explore the atlas</h2>
     <ul>
       <li><b>Play (<kbd>Space</kbd>)</b> animates the expedition route - switching automatically between ocean steamer, dugout canoe, fever warnings, rapids, and river renaming ceremonies.</li>
-      <li><b>Drag the timeline</b> or use <kbd>Left</kbd> / <kbd>Right</kbd> to step chronologically from 1902 through June 1914.</li>
-      <li><b>Search (<kbd>/</kbd>)</b> any person (Roosevelt, Rondon, Kermit, Cajazeira, Simplicio, Savage Landor), episode, camp, port, or medical crisis.</li>
-      <li><b>Filter</b> Pre-trip events, Political episodes, Ports, Camps &amp; rapids, Sickness &amp; injuries, or Historical/science milestones from the command strip.</li>
+      <li><b>Drag the timeline</b> or use <kbd>Left</kbd> / <kbd>Right</kbd> to follow the core October 1913–May 1914 journey.</li>
+      <li><b>Extra context</b> in the top strip is off by default. Check it to add background and later events; searching for one of those events reveals it automatically.</li>
+      <li><b>Search (<kbd>/</kbd>)</b> any person (Roosevelt, Rondon, Kermit, Cajazeira, Simplicio, Savage Landor), event, camp, port, or medical crisis.</li>
+      <li><b>Filter</b> Political events, Ports, Camps &amp; rapids, Sickness &amp; injuries, or Historical/science milestones from the command strip.</li>
       <li><b>Amazon regions</b> opens editable ecological and geopolitical zones; click any polygon to customize its color (saved automatically).</li>
       <li><b>Collapse the log</b> with the edge tab or the <kbd>B</kbd> key; switch between Terrain, Topographic, Modern, and Canopy Satellite maps in the upper-right corner.</li>
     </ul>

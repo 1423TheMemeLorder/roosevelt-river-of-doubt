@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update the host URL below once published to GitHub Pages or a custom domain
 Sitemap: https://1423thememelorder.github.io/roosevelt-river-of-doubt/sitemap.xml

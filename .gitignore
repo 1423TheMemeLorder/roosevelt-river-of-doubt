@@ -1,0 +1,26 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local dependencies and debug output
+node_modules/
+npm-debug.log*
+*.log
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+coverage/
+test-results/
+playwright-report/
+dist/
+build/
+
+# Temporary browser profiles and screenshots created during local QA
+.tmp-atlas-chrome*/
+
+# Local environment files
+.env
+.env.*
+!.env.example
